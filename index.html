@@ -1,0 +1,2478 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HamroPasal Pro POS | Dark Mint &amp; Gold 3D Retail Suite</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- HTML5-QRCode Scanner -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <!-- QRCode Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- JsBarcode Generator for Printable Stickers -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            mint: {
+              950: '#051611',
+              900: '#082019',
+              850: '#0b261e',
+              800: '#0f3328',
+              700: '#144738',
+              600: '#1b5e4a',
+            },
+            skygreen: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+            gold: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background: radial-gradient(circle at top right, #0c2e24 0%, #051611 58%, #030e0b 100%);
+      color: #ecfdf5;
+      min-height: 100vh;
+    }
+
+    /* Tactile 3D Card & Surface Elevation */
+    .card-3d {
+      background: linear-gradient(145deg, #0f3328 0%, #0b261e 100%);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      border-top: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.72), 0 4px 12px -2px rgba(16, 185, 129, 0.15);
+    }
+
+    .card-3d-gold {
+      background: linear-gradient(145deg, #113a2e 0%, #09211a 100%);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-top: 1px solid rgba(252, 211, 77, 0.65);
+      box-shadow: 0 16px 34px -6px rgba(0, 0, 0, 0.78), 0 0 22px rgba(245, 158, 11, 0.16);
+    }
+
+    /* Tactile 3D Push Buttons */
+    .btn-3d-sky {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+      color: #031711;
+      border-top: 1px solid #a7f3d0;
+      border-bottom: 4px solid #047857;
+      box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.45);
+      transition: all 0.12s ease;
+    }
+    .btn-3d-sky:hover {
+      filter: brightness(1.06);
+    }
+    .btn-3d-sky:active {
+      transform: translateY(3px);
+      border-bottom-width: 1px;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-3d-gold {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: #1c1100;
+      border-top: 1px solid #fef08a;
+      border-bottom: 4px solid #b45309;
+      box-shadow: 0 8px 18px -4px rgba(245, 158, 11, 0.48);
+      transition: all 0.12s ease;
+    }
+    .btn-3d-gold:hover {
+      filter: brightness(1.06);
+    }
+    .btn-3d-gold:active {
+      transform: translateY(3px);
+      border-bottom-width: 1px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-3d-dark {
+      background: linear-gradient(180deg, #134234 0%, #0a261e 100%);
+      color: #ecfdf5;
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-bottom: 3px solid #03120e;
+      box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.55);
+      transition: all 0.12s ease;
+    }
+    .btn-3d-dark:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+    .btn-3d-dark:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    /* Dark Mint Inputs */
+    .input-mint {
+      background-color: #051611;
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: #ecfdf5;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+    .input-mint::placeholder {
+      color: #6ee7b780;
+    }
+    .input-mint:focus {
+      outline: none;
+      border-color: #fbbf24;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(251, 191, 36, 0.25);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #051611;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #144738;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+
+    /* Thermal Receipt & Barcode Sticker Print Rules */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-zone, #print-zone * {
+        visibility: visible;
+      }
+      #print-zone {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 10px;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Header Navigation -->
+  <header class="sticky top-0 z-40 bg-mint-950/95 backdrop-blur-md border-b border-emerald-500/20 shadow-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer" onclick="switchTab('pos')">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl btn-3d-gold flex items-center justify-center text-mint-950 font-black text-lg sm:text-xl shrink-0">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-black text-sm sm:text-lg leading-tight text-white flex items-center gap-2 truncate">
+              <span id="header-shop-name" class="truncate">HamroPasal Pro</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-gold-400/20 text-gold-300 border border-gold-400/40 shrink-0">3D PRO</span>
+            </h1>
+            <p id="header-shop-tagline" class="text-[11px] text-emerald-300/80 hidden sm:block">POS • eSewa QR • Online Store • Khata</p>
+          </div>
+        </div>
+
+        <!-- Desktop 6-Module Navigation -->
+        <nav class="hidden xl:flex items-center bg-mint-900/90 p-1.5 rounded-2xl border border-emerald-500/20 shadow-inner gap-1">
+          <button onclick="switchTab('pos')" id="nav-pos" class="nav-btn px-3 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 btn-3d-sky">
+            <i class="fa-solid fa-cash-register"></i>
+            <span data-i18n="tabPos">POS Billing</span>
+          </button>
+          <button onclick="switchTab('store')" id="nav-store" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-emerald-200 hover:text-white">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span data-i18n="tabStore">Online Store</span>
+            <span id="online-cart-badge" class="bg-gold-400 text-mint-950 font-black text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+          </button>
+          <button onclick="switchTab('delivery')" id="nav-delivery" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-emerald-200 hover:text-white">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span data-i18n="tabDelivery">Delivery</span>
+            <span id="delivery-badge" class="bg-skygreen-500 text-mint-950 font-black text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+          </button>
+          <button onclick="switchTab('inventory')" id="nav-inventory" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-emerald-200 hover:text-white">
+            <i class="fa-solid fa-barcode"></i>
+            <span data-i18n="tabInventory">Inventory &amp; Stickers</span>
+          </button>
+          <button onclick="switchTab('reports')" id="nav-reports" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-emerald-200 hover:text-white">
+            <i class="fa-solid fa-book-open"></i>
+            <span data-i18n="tabReports">Udharo &amp; Reports</span>
+          </button>
+          <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-gold-300 hover:text-gold-200">
+            <i class="fa-solid fa-gear"></i>
+            <span data-i18n="tabSettings">eSewa &amp; Settings</span>
+          </button>
+        </nav>
+
+        <!-- Right Quick Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Quick Camera Scan -->
+          <button onclick="openScannerModal('pos')" class="btn-3d-sky px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+            <i class="fa-solid fa-qrcode"></i>
+            <span class="hidden sm:inline" data-i18n="btnScan">Scan</span>
+          </button>
+
+          <!-- Direct eSewa Settings Shortcut -->
+          <button onclick="switchTab('settings')" class="btn-3d-dark px-2.5 py-2 rounded-xl text-xs font-bold text-gold-300 flex items-center gap-1.5" title="eSewa QR & Store Settings">
+            <i class="fa-solid fa-wallet text-skygreen-400"></i>
+            <span class="hidden md:inline">eSewa QR</span>
+          </button>
+
+          <!-- Bilingual Language Toggle -->
+          <button onclick="toggleLanguage()" class="btn-3d-gold px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center gap-1.5">
+            <i class="fa-solid fa-language"></i>
+            <span id="lang-label">English</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Scrollable Tabs -->
+      <div class="flex xl:hidden overflow-x-auto pb-2.5 pt-1 gap-1.5">
+        <button onclick="switchTab('pos')" id="m-nav-pos" class="m-nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold btn-3d-sky flex items-center gap-1.5">
+          <i class="fa-solid fa-cash-register"></i>
+          <span data-i18n="tabPos">POS Billing</span>
+        </button>
+        <button onclick="switchTab('store')" id="m-nav-store" class="m-nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold btn-3d-dark flex items-center gap-1.5">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span data-i18n="tabStore">Online Store</span>
+          <span id="m-online-cart-badge" class="bg-gold-400 text-mint-950 font-black text-[10px] px-1.5 rounded-full">0</span>
+        </button>
+        <button onclick="switchTab('delivery')" id="m-nav-delivery" class="m-nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold btn-3d-dark flex items-center gap-1.5">
+          <i class="fa-solid fa-truck-fast"></i>
+          <span data-i18n="tabDelivery">Delivery</span>
+          <span id="m-delivery-badge" class="bg-skygreen-500 text-mint-950 font-black text-[10px] px-1.5 rounded-full">0</span>
+        </button>
+        <button onclick="switchTab('inventory')" id="m-nav-inventory" class="m-nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold btn-3d-dark flex items-center gap-1.5">
+          <i class="fa-solid fa-barcode"></i>
+          <span data-i18n="tabInventory">Inventory &amp; Stickers</span>
+        </button>
+        <button onclick="switchTab('reports')" id="m-nav-reports" class="m-nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold btn-3d-dark flex items-center gap-1.5">
+          <i class="fa-solid fa-book-open"></i>
+          <span data-i18n="tabReports">Udharo &amp; Reports</span>
+        </button>
+        <button onclick="switchTab('settings')" id="m-nav-settings" class="m-nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold btn-3d-dark text-gold-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-gear"></i>
+          <span data-i18n="tabSettings">eSewa &amp; Settings</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live 3D KPI Strip -->
+  <section class="max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 pt-4">
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <div class="card-3d-gold p-3.5 rounded-2xl flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gold-400/20 border border-gold-400/40 text-gold-300 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-coins text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-gold-200/80 truncate" data-i18n="kpiRevenue">Total Sales</p>
+          <p id="kpi-revenue" class="text-base sm:text-lg font-black text-gold-300 truncate">Rs. 0</p>
+        </div>
+      </div>
+
+      <div class="card-3d p-3.5 rounded-2xl flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-skygreen-500/20 border border-skygreen-400/40 text-skygreen-400 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-chart-line text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-emerald-200/80 truncate" data-i18n="kpiProfit">Net Profit</p>
+          <p id="kpi-profit" class="text-base sm:text-lg font-black text-skygreen-400 truncate">Rs. 0</p>
+        </div>
+      </div>
+
+      <div class="card-3d p-3.5 rounded-2xl flex items-center gap-3 cursor-pointer" onclick="switchTab('delivery')">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-truck-fast text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-emerald-200/80 truncate" data-i18n="kpiDeliveries">Active Delivery</p>
+          <p id="kpi-deliveries" class="text-base sm:text-lg font-black text-white truncate">0</p>
+        </div>
+      </div>
+
+      <div class="card-3d p-3.5 rounded-2xl flex items-center gap-3 cursor-pointer" onclick="switchTab('reports')">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-emerald-200/80 truncate" data-i18n="kpiUdharo">Udharo (Credit)</p>
+          <p id="kpi-udharo" class="text-base sm:text-lg font-black text-amber-300 truncate">Rs. 0</p>
+        </div>
+      </div>
+
+      <div class="card-3d p-3.5 rounded-2xl flex items-center gap-3 cursor-pointer col-span-2 lg:col-span-1" onclick="switchTab('inventory')">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-emerald-200/80 truncate" data-i18n="kpiLowStock">Low Stock</p>
+          <p id="kpi-low-stock" class="text-base sm:text-lg font-black text-rose-300 truncate">0</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-5">
+
+    <!-- =========================================================
+         TAB 1: POS BILLING & MOBILE QR/BARCODE SCANNER
+         ========================================================= -->
+    <div id="tab-pos" class="tab-view grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left: Product Catalog & Scanner -->
+      <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
+        <div class="card-3d p-3.5 rounded-2xl flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400"></i>
+            <input type="text" id="pos-search" oninput="renderPosProducts()" data-i18n-placeholder="phPosSearch" placeholder="Search item name or scan barcode..." class="input-mint w-full pl-10 pr-4 py-2.5 rounded-xl text-sm" />
+          </div>
+          <button onclick="openScannerModal('pos')" class="btn-3d-gold px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-2 shrink-0">
+            <i class="fa-solid fa-camera"></i>
+            <span data-i18n="btnCameraScan">Camera Scan</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="pos-categories" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+        <!-- 3D Product Grid -->
+        <div id="pos-product-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Right: POS Billing Cart & Checkout -->
+      <div class="lg:col-span-5 xl:col-span-4">
+        <div class="card-3d-gold rounded-2xl flex flex-col sticky top-20 overflow-hidden">
+          <!-- Cart Header -->
+          <div class="p-4 border-b border-emerald-500/20 bg-mint-950/60 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-receipt text-gold-400"></i>
+              <h2 class="font-black text-white text-sm sm:text-base" data-i18n="posCartTitle">POS Billing Cart</h2>
+            </div>
+            <button onclick="clearPosCart()" class="text-xs font-bold text-rose-300 hover:text-rose-200 px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30" data-i18n="btnClear">Clear</button>
+          </div>
+
+          <!-- Customer Info (Used for Receipt & Udharo Khata) -->
+          <div class="p-3 border-b border-emerald-500/20 grid grid-cols-2 gap-2 bg-mint-900/50">
+            <input type="text" id="pos-cust-name" data-i18n-placeholder="phCustName" placeholder="Customer Name" class="input-mint px-3 py-2 rounded-xl text-xs" />
+            <input type="tel" id="pos-cust-phone" placeholder="Phone (98XXXXXXXX)" class="input-mint px-3 py-2 rounded-xl text-xs" />
+          </div>
+
+          <!-- Cart Items -->
+          <div id="pos-cart-items" class="p-3 max-h-[290px] overflow-y-auto divide-y divide-emerald-500/15 min-h-[140px]"></div>
+
+          <!-- Totals, Discount, VAT & Cash Return -->
+          <div class="p-4 bg-mint-950/80 border-t border-gold-400/30 space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between text-emerald-200">
+              <span data-i18n="lblSubtotal">Subtotal</span>
+              <span id="pos-subtotal" class="font-bold text-white">Rs. 0</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 text-emerald-200">
+              <div class="flex items-center gap-1.5">
+                <span data-i18n="lblDiscount">Discount</span>
+                <select id="pos-discount-type" onchange="updatePosTotals()" class="input-mint px-1.5 py-0.5 rounded text-[11px] font-bold">
+                  <option value="flat">Rs.</option>
+                  <option value="percent">%</option>
+                </select>
+              </div>
+              <input type="number" id="pos-discount" value="0" min="0" oninput="updatePosTotals()" class="input-mint w-24 text-right px-2.5 py-1 rounded-lg text-xs font-bold" />
+            </div>
+
+            <div class="flex items-center justify-between text-emerald-200">
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" id="pos-vat-toggle" onchange="updatePosTotals()" class="rounded accent-gold-400" />
+                <span data-i18n="lblVat">Nepal VAT (13%)</span>
+              </label>
+              <span id="pos-vat-amount" class="font-bold text-white">Rs. 0</span>
+            </div>
+
+            <div class="pt-2 border-t border-emerald-500/25 flex items-center justify-between text-base font-black">
+              <span class="text-gold-300" data-i18n="lblGrandTotal">Grand Total</span>
+              <span id="pos-grand-total" class="text-gold-400 text-xl">Rs. 0</span>
+            </div>
+
+            <!-- Cash Tendered & Change Return -->
+            <div id="cash-tender-box" class="grid grid-cols-2 gap-2 pt-1">
+              <div>
+                <label class="block text-[10px] text-emerald-300 mb-0.5" data-i18n="lblCashReceived">Cash Received (Rs.)</label>
+                <input type="number" id="pos-cash-received" min="0" oninput="updateChangeReturn()" placeholder="0" class="input-mint w-full px-2.5 py-1.5 rounded-lg text-xs font-bold" />
+              </div>
+              <div class="bg-mint-900/90 border border-emerald-500/25 rounded-lg px-2.5 py-1.5 flex flex-col justify-center">
+                <span class="text-[10px] text-emerald-300" data-i18n="lblChangeReturn">Change Return</span>
+                <span id="pos-change-return" class="text-xs font-black text-skygreen-400">Rs. 0</span>
+              </div>
+            </div>
+
+            <!-- Payment Method Buttons -->
+            <div class="pt-1">
+              <p class="text-[11px] font-bold text-emerald-300 mb-1.5" data-i18n="lblPaymentMethod">Payment Method</p>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" onclick="selectPaymentMethod('Cash')" id="pay-Cash" class="pay-method-btn py-2 px-1 rounded-xl btn-3d-sky text-[11px] font-black flex flex-col items-center gap-1">
+                  <i class="fa-solid fa-money-bill-wave"></i>
+                  <span data-i18n="payCash">Cash</span>
+                </button>
+                <button type="button" onclick="selectPaymentMethod('eSewa / QR')" id="pay-QR" class="pay-method-btn py-2 px-1 rounded-xl btn-3d-dark text-[11px] font-bold flex flex-col items-center gap-1">
+                  <i class="fa-solid fa-qrcode text-skygreen-400"></i>
+                  <span>eSewa QR</span>
+                </button>
+                <button type="button" onclick="selectPaymentMethod('Khalti / Card')" id="pay-Card" class="pay-method-btn py-2 px-1 rounded-xl btn-3d-dark text-[11px] font-bold flex flex-col items-center gap-1">
+                  <i class="fa-solid fa-credit-card text-gold-400"></i>
+                  <span>Khalti/Card</span>
+                </button>
+                <button type="button" onclick="selectPaymentMethod('Credit (Udharo)')" id="pay-Credit" class="pay-method-btn py-2 px-1 rounded-xl btn-3d-dark text-[11px] font-bold flex flex-col items-center gap-1">
+                  <i class="fa-solid fa-book text-amber-400"></i>
+                  <span data-i18n="payCredit">Udharo</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Shop eSewa / Fonepay QR Display Box -->
+            <div id="pos-qr-payment-box" class="hidden p-3 bg-white text-slate-900 rounded-2xl border-2 border-gold-400 shadow-lg flex items-center gap-3">
+              <div id="pos-qr-display-wrapper" class="w-24 h-24 shrink-0 flex items-center justify-center bg-white border border-slate-200 rounded-xl overflow-hidden p-1"></div>
+              <div class="text-xs flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-emerald-700 text-sm">eSewa / Fonepay</span>
+                  <button type="button" onclick="switchTab('settings')" class="text-[10px] font-bold text-amber-700 underline">Edit QR</button>
+                </div>
+                <p id="pos-esewa-id-label" class="font-mono font-bold text-slate-800 text-[11px] mt-0.5">ID: 9841000000</p>
+                <p id="pos-esewa-name-label" class="text-[10px] text-slate-500 truncate">HamroPasal Retail</p>
+                <p class="text-[10px] text-emerald-700 font-semibold mt-1" data-i18n="qrScanPrompt">Scan to pay exact bill total</p>
+              </div>
+            </div>
+
+            <!-- Checkout Action Button -->
+            <button onclick="completePosCheckout()" class="w-full py-3 rounded-xl btn-3d-gold font-black text-xs sm:text-sm flex items-center justify-center gap-2 mt-2">
+              <i class="fa-solid fa-print"></i>
+              <span data-i18n="btnCompleteBill">Generate Bill &amp; Print Receipt</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: CUSTOMER ONLINE STORE & DELIVERY CART
+         ========================================================= -->
+    <div id="tab-store" class="tab-view hidden space-y-5">
+      <div class="card-3d-gold rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-400/20 border border-gold-400/40 text-gold-300 text-xs font-extrabold mb-2">
+            <i class="fa-solid fa-sparkles"></i>
+            <span data-i18n="onlineBadge">Customer Self-Order Portal</span>
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black text-white" data-i18n="onlineHeroTitle">Order Online with Fast Home Delivery</h2>
+          <p class="text-xs sm:text-sm text-emerald-200 mt-1 max-w-xl" data-i18n="onlineHeroDesc">Order groceries and daily essentials from your phone. Pay via Cash on Delivery or scan our eSewa QR code.</p>
+        </div>
+        <button onclick="openShopQrShareModal()" class="btn-3d-sky px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-2 shrink-0">
+          <i class="fa-solid fa-qrcode"></i>
+          <span data-i18n="btnShareStoreQr">Customer Store QR</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="card-3d p-3 rounded-2xl flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400"></i>
+              <input type="text" id="store-search" oninput="renderOnlineStore()" placeholder="Search online catalog..." class="input-mint w-full pl-10 pr-4 py-2 rounded-xl text-sm" />
+            </div>
+            <select id="store-category-filter" onchange="renderOnlineStore()" class="input-mint px-3 py-2 rounded-xl text-sm font-bold"></select>
+          </div>
+
+          <div id="online-store-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Online Customer Delivery Cart -->
+        <div class="lg:col-span-4">
+          <div class="card-3d-gold rounded-2xl overflow-hidden sticky top-20">
+            <div class="p-4 bg-mint-950/80 border-b border-gold-400/30 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-basket-shopping text-gold-400"></i>
+                <h3 class="font-black text-white text-sm sm:text-base" data-i18n="onlineCartTitle">Online Delivery Cart</h3>
+              </div>
+              <span id="online-cart-count-label" class="text-xs font-extrabold bg-gold-400/20 text-gold-300 px-2.5 py-0.5 rounded-full">0 items</span>
+            </div>
+
+            <div id="online-cart-items" class="p-3 max-h-[240px] overflow-y-auto divide-y divide-emerald-500/15 min-h-[110px]"></div>
+
+            <form onsubmit="placeOnlineOrder(event)" class="p-4 bg-mint-950/70 border-t border-emerald-500/25 space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-bold text-emerald-200">
+                <span data-i18n="lblDeliveryFee">Delivery Charge</span>
+                <span class="text-skygreen-400">Rs. 50</span>
+              </div>
+              <div class="flex items-center justify-between text-base font-black border-t border-emerald-500/20 pt-2">
+                <span class="text-gold-300" data-i18n="lblTotalPayable">Total Payable</span>
+                <span id="online-cart-total" class="text-gold-400 text-lg">Rs. 0</span>
+              </div>
+
+              <input type="text" id="online-name" required placeholder="Full Name *" class="input-mint w-full px-3 py-2 rounded-xl text-xs" />
+              <input type="tel" id="online-phone" required placeholder="Mobile Number (98...) *" class="input-mint w-full px-3 py-2 rounded-xl text-xs" />
+              <div class="grid grid-cols-2 gap-2">
+                <select id="online-city" class="input-mint px-3 py-2 rounded-xl text-xs font-bold">
+                  <option value="Kathmandu">Kathmandu</option>
+                  <option value="Lalitpur">Lalitpur</option>
+                  <option value="Bhaktapur">Bhaktapur</option>
+                  <option value="Pokhara">Pokhara</option>
+                  <option value="Biratnagar">Biratnagar</option>
+                  <option value="Chitwan">Chitwan</option>
+                  <option value="Butwal">Butwal</option>
+                </select>
+                <input type="text" id="online-address" required placeholder="Tole / Landmark *" class="input-mint px-3 py-2 rounded-xl text-xs" />
+              </div>
+
+              <select id="online-payment" onchange="toggleOnlineEsewaBox()" class="input-mint w-full px-3 py-2 rounded-xl text-xs font-bold">
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="Paid via eSewa QR">Pay Now via eSewa QR</option>
+              </select>
+
+              <!-- Online eSewa QR Box when customer selects eSewa -->
+              <div id="online-esewa-box" class="hidden p-3 bg-white text-slate-900 rounded-xl border-2 border-gold-400 space-y-2">
+                <div class="flex items-center gap-3">
+                  <div id="online-qr-preview" class="w-20 h-20 shrink-0 bg-white border border-slate-200 rounded-lg p-1 flex items-center justify-center overflow-hidden"></div>
+                  <div class="text-[11px]">
+                    <p class="font-black text-emerald-700">Scan Shop eSewa QR</p>
+                    <p id="online-esewa-id" class="font-mono font-bold">ID: 9841000000</p>
+                    <p class="text-slate-500">Enter Transaction Code below after payment:</p>
+                  </div>
+                </div>
+                <input type="text" id="online-txn-id" placeholder="eSewa Ref / Transaction ID (e.g. 07X9A2)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" />
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl btn-3d-sky font-black text-xs sm:text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-truck-fast"></i>
+                <span data-i18n="btnPlaceOnlineOrder">Place Delivery Order</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 3: LIVE DELIVERY STATUS & RIDER TRACKER
+         ========================================================= -->
+    <div id="tab-delivery" class="tab-view hidden space-y-5">
+      <div class="card-3d p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black text-white flex items-center gap-2">
+            <i class="fa-solid fa-route text-gold-400"></i>
+            <span data-i18n="deliveryHeader">Live Delivery Status &amp; Rider Dispatch</span>
+          </h2>
+          <p class="text-xs text-emerald-200/80 mt-0.5" data-i18n="deliverySubheader">Track orders by phone or ID and update real-time delivery status.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input type="text" id="delivery-search" oninput="renderDeliveries()" placeholder="Order ID or Phone..." class="input-mint px-3 py-2 rounded-xl text-xs w-44 sm:w-56" />
+          <select id="delivery-status-filter" onchange="renderDeliveries()" class="input-mint px-3 py-2 rounded-xl text-xs font-bold">
+            <option value="All">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Packed">Packed</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="delivery-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- =========================================================
+         TAB 4: INVENTORY, SCAN-TO-ADD & BARCODE LABEL GENERATOR
+         ========================================================= -->
+    <div id="tab-inventory" class="tab-view hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Scan & Add Product Form -->
+        <div class="lg:col-span-4">
+          <div class="card-3d-gold rounded-2xl overflow-hidden sticky top-20">
+            <div class="p-4 bg-mint-950/80 border-b border-gold-400/30 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-barcode text-gold-400"></i>
+                <h2 class="font-black text-white text-sm sm:text-base" data-i18n="invFormTitle">Scan &amp; Add Store Item</h2>
+              </div>
+              <button type="button" onclick="openScannerModal('inventory')" class="btn-3d-sky px-3 py-1 rounded-xl text-xs font-black flex items-center gap-1.5">
+                <i class="fa-solid fa-camera"></i>
+                <span data-i18n="btnScan">Scan</span>
+              </button>
+            </div>
+
+            <form id="inventory-form" onsubmit="saveInventoryItem(event)" class="p-4 space-y-3">
+              <input type="hidden" id="inv-edit-id" value="" />
+
+              <div>
+                <label class="block text-xs font-bold text-emerald-200 mb-1" data-i18n="lblBarcode">Barcode / QR SKU *</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="inv-barcode" required placeholder="e.g. 8901009" class="input-mint flex-1 px-3 py-2 rounded-xl text-xs font-mono" />
+                  <button type="button" onclick="generateRandomBarcode()" class="btn-3d-dark px-3 py-2 rounded-xl text-xs font-bold text-gold-300" title="Auto Generate SKU">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-emerald-200 mb-1" data-i18n="lblNameEn">Name (English) *</label>
+                  <input type="text" id="inv-name-en" required placeholder="Wai Wai Noodles" class="input-mint w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-emerald-200 mb-1" data-i18n="lblNameNe">Nepali Name *</label>
+                  <input type="text" id="inv-name-ne" required placeholder="Nepali Name" class="input-mint w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-emerald-200 mb-1" data-i18n="lblCategory">Category</label>
+                  <select id="inv-category" class="input-mint w-full px-3 py-2 rounded-xl text-xs font-bold">
+                    <option value="Groceries">Groceries</option>
+                    <option value="Beverages">Beverages</option>
+                    <option value="Snacks">Snacks</option>
+                    <option value="Personal Care">Personal Care</option>
+                    <option value="Electronics">Electronics</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-emerald-200 mb-1" data-i18n="lblEmoji">Icon / Emoji</label>
+                  <input type="text" id="inv-emoji" value="📦" maxlength="4" class="input-mint w-full px-3 py-2 rounded-xl text-center text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-emerald-200 mb-1" data-i18n="lblCostPrice">Cost Rate (Rs.)</label>
+                  <input type="number" id="inv-cost" min="0" placeholder="20" class="input-mint w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gold-300 mb-1" data-i18n="lblPrice">Selling Price (Rs.) *</label>
+                  <input type="number" id="inv-price" required min="1" placeholder="25" class="input-mint w-full px-3 py-2 rounded-xl text-xs font-bold" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-emerald-200 mb-1" data-i18n="lblStock">Stock Qty *</label>
+                  <input type="number" id="inv-stock" required min="0" placeholder="50" class="input-mint w-full px-3 py-2 rounded-xl text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-emerald-200 mb-1" data-i18n="lblLowAlert">Low Stock Alert</label>
+                  <input type="number" id="inv-low" value="10" min="1" class="input-mint w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+              </div>
+
+              <div class="flex gap-2 pt-2">
+                <button type="submit" class="btn-3d-gold flex-1 py-2.5 rounded-xl font-black text-xs sm:text-sm">
+                  <i class="fa-solid fa-floppy-disk mr-1"></i>
+                  <span id="inv-submit-label" data-i18n="btnSaveItem">Save to Store</span>
+                </button>
+                <button type="button" onclick="resetInventoryForm()" class="btn-3d-dark px-3 py-2.5 rounded-xl text-xs font-bold">
+                  <span data-i18n="btnReset">Reset</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Inventory Table & Barcode Sticker Generator -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="card-3d p-4 rounded-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 text-xs"></i>
+              <input type="text" id="inv-search" oninput="renderInventoryTable()" placeholder="Search inventory by name or barcode..." class="input-mint w-full pl-9 pr-4 py-2 rounded-xl text-xs" />
+            </div>
+            <button onclick="openBarcodeSheetModal()" class="btn-3d-sky px-3.5 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 shrink-0">
+              <i class="fa-solid fa-tags"></i>
+              <span data-i18n="btnPrintStickers">Print Barcode Stickers</span>
+            </button>
+          </div>
+
+          <div class="card-3d rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-mint-950/90 border-b border-emerald-500/25 text-[11px] font-extrabold uppercase text-gold-300">
+                    <th class="py-3 px-4" data-i18n="thItem">Product</th>
+                    <th class="py-3 px-3" data-i18n="thBarcode">Barcode</th>
+                    <th class="py-3 px-3" data-i18n="thPrice">Cost / Sell</th>
+                    <th class="py-3 px-3" data-i18n="thStock">Stock</th>
+                    <th class="py-3 px-4 text-right" data-i18n="thActions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-table-body" class="divide-y divide-emerald-500/15 text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 5: REPORTS, SALES HISTORY, RETURNS & UDHARO KHATA
+         ========================================================= -->
+    <div id="tab-reports" class="tab-view hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Customer Udharo (Credit Khata) Ledger -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="card-3d-gold p-4 rounded-2xl">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-black text-base text-gold-300 flex items-center gap-2">
+                <i class="fa-solid fa-book"></i>
+                <span data-i18n="khataTitle">Customer Udharo (Credit Khata)</span>
+              </h2>
+              <span class="text-[11px] bg-gold-400/20 text-gold-300 px-2.5 py-0.5 rounded-full font-bold">Auto-Synced</span>
+            </div>
+            <p class="text-xs text-emerald-200/80 mb-3">Customers who checkout with "Udharo" appear here automatically. Record payments anytime.</p>
+
+            <div id="khata-list" class="space-y-2.5 max-h-[460px] overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- Right: Sales History & Refund / Return Manager -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="card-3d p-4 rounded-2xl flex items-center justify-between">
+            <div>
+              <h2 class="font-black text-base text-white flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-skygreen-400"></i>
+                <span data-i18n="salesHistoryTitle">Sales Bills &amp; Return Manager</span>
+              </h2>
+              <p class="text-xs text-emerald-200/80">Reprint invoices or process customer item returns (auto-restocks inventory).</p>
+            </div>
+            <button onclick="exportSalesCsv()" class="btn-3d-dark px-3 py-2 rounded-xl text-xs font-bold text-gold-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-file-csv"></i>
+              <span>Export CSV</span>
+            </button>
+          </div>
+
+          <div class="card-3d rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-mint-950/90 border-b border-emerald-500/25 text-[11px] font-extrabold uppercase text-gold-300">
+                    <th class="py-3 px-4">Bill No</th>
+                    <th class="py-3 px-3">Customer / Pay</th>
+                    <th class="py-3 px-3">Total</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-history-body" class="divide-y divide-emerald-500/15 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 6: ESEWA QR SETUP, SHOP PROFILE & BACKUP SETTINGS
+         ========================================================= -->
+    <div id="tab-settings" class="tab-view hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: eSewa / Fonepay / Khalti Payment QR Settings -->
+        <div class="lg:col-span-6">
+          <form onsubmit="saveAllSettings(event)" class="card-3d-gold p-5 rounded-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-gold-400/25 pb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-skygreen-500/20 border border-skygreen-400/40 text-skygreen-400 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-qrcode text-lg"></i>
+                </div>
+                <div>
+                  <h2 class="font-black text-base text-white" data-i18n="esewaSettingsTitle">eSewa &amp; Digital Wallet QR Setup</h2>
+                  <p class="text-xs text-emerald-200/80">Configure your eSewa ID &amp; upload your official eSewa QR poster</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gold-300 mb-1">eSewa ID / Mobile Number *</label>
+                <input type="text" id="set-esewa-id" placeholder="98XXXXXXXX" class="input-mint w-full px-3 py-2 rounded-xl text-xs font-mono font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gold-300 mb-1">eSewa Account Holder Name *</label>
+                <input type="text" id="set-esewa-name" placeholder="HamroPasal Enterprises" class="input-mint w-full px-3 py-2 rounded-xl text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-emerald-200 mb-1">Fonepay Merchant Code (Optional)</label>
+                <input type="text" id="set-fonepay-id" placeholder="FP-884210" class="input-mint w-full px-3 py-2 rounded-xl text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-emerald-200 mb-1">Khalti ID (Optional)</label>
+                <input type="text" id="set-khalti-id" placeholder="98XXXXXXXX" class="input-mint w-full px-3 py-2 rounded-xl text-xs font-mono" />
+              </div>
+            </div>
+
+            <!-- Upload Official eSewa QR Image -->
+            <div class="p-4 rounded-2xl bg-mint-950/75 border border-emerald-500/25 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-extrabold text-skygreen-400">Upload Your Official eSewa / Fonepay QR Image</label>
+                <button type="button" onclick="clearCustomQrImage()" class="text-[11px] text-rose-300 hover:underline">Remove Uploaded QR</button>
+              </div>
+              <input type="file" id="set-qr-file" accept="image/*" onchange="handleQrImageUpload(event)" class="block w-full text-xs text-emerald-200 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-skygreen-500 file:text-mint-950 hover:file:bg-skygreen-400 cursor-pointer" />
+
+              <div class="flex items-center gap-4 pt-1">
+                <div id="settings-qr-preview" class="w-28 h-28 bg-white rounded-xl p-1.5 border-2 border-gold-400 flex items-center justify-center overflow-hidden shrink-0"></div>
+                <div class="text-xs text-emerald-200 space-y-1">
+                  <p class="font-bold text-white">Live Checkout QR Preview</p>
+                  <p class="text-[11px] text-emerald-300/80">If you upload your gallery QR screenshot, customers will see your exact poster. Otherwise, an automatic dynamic eSewa QR with bill total is generated!</p>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl btn-3d-gold font-black text-xs sm:text-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check-circle"></i>
+              <span data-i18n="btnSaveSettings">Save eSewa &amp; Shop Settings</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Shop Profile, Receipt Footer & JSON Backup/Restore -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="card-3d p-5 rounded-2xl space-y-3">
+            <h2 class="font-black text-base text-white flex items-center gap-2 border-b border-emerald-500/20 pb-2.5">
+              <i class="fa-solid fa-store text-gold-400"></i>
+              <span>Shop Profile &amp; Tax Invoice Settings</span>
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-emerald-200 mb-1">Shop Name (English)</label>
+                <input type="text" id="set-shop-en" class="input-mint w-full px-3 py-2 rounded-xl text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-emerald-200 mb-1">Shop Name (Nepali)</label>
+                <input type="text" id="set-shop-ne" class="input-mint w-full px-3 py-2 rounded-xl text-xs font-bold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-emerald-200 mb-1">Shop Address</label>
+                <input type="text" id="set-shop-addr" class="input-mint w-full px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-emerald-200 mb-1">Shop Phone &amp; PAN/VAT No</label>
+                <input type="text" id="set-shop-pan" class="input-mint w-full px-3 py-2 rounded-xl text-xs font-mono" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-emerald-200 mb-1">Receipt Footer Message</label>
+              <input type="text" id="set-receipt-footer" class="input-mint w-full px-3 py-2 rounded-xl text-xs" />
+            </div>
+
+            <button type="button" onclick="saveAllSettings()" class="btn-3d-sky px-4 py-2.5 rounded-xl font-black text-xs">
+              Update Shop Details
+            </button>
+          </div>
+
+          <!-- GitHub Offline Backup & Restore -->
+          <div class="card-3d p-5 rounded-2xl space-y-3">
+            <h3 class="font-black text-sm text-gold-300 flex items-center gap-2">
+              <i class="fa-solid fa-database"></i>
+              <span>Data Backup, Restore &amp; GitHub Sync</span>
+            </h3>
+            <p class="text-xs text-emerald-200/80">All data is stored locally in your browser. Download a JSON backup anytime or restore on another device.</p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="exportFullBackup()" class="btn-3d-sky px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5">
+                <i class="fa-solid fa-download"></i>
+                <span>Download JSON Backup</span>
+              </button>
+              <label class="btn-3d-dark px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                <i class="fa-solid fa-upload text-gold-400"></i>
+                <span>Restore JSON</span>
+                <input type="file" accept=".json" onchange="restoreFullBackup(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="resetDemoData()" class="btn-3d-dark px-3.5 py-2 rounded-xl text-xs font-bold text-rose-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Reset Demo</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: MOBILE CAMERA QR / BARCODE SCANNER
+       ========================================================= -->
+  <div id="scanner-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-3d-gold rounded-3xl max-w-md w-full overflow-hidden">
+      <div class="p-4 bg-mint-950 border-b border-gold-400/30 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-qrcode text-gold-400"></i>
+          <h3 class="font-black text-sm text-white" id="scanner-modal-title">Mobile Barcode / QR Scanner</h3>
+        </div>
+        <button onclick="closeScannerModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-4">
+        <div class="relative rounded-2xl overflow-hidden bg-black border border-emerald-500/30 min-h-[210px] flex flex-col items-center justify-center">
+          <div id="qr-reader" class="w-full"></div>
+          <div id="camera-fallback-msg" class="hidden p-5 text-center text-emerald-200 text-xs space-y-2">
+            <i class="fa-solid fa-video-slash text-2xl text-gold-400"></i>
+            <p>Camera preview unavailable on HTTP/iframe. Use HTTPS or tap any test barcode below!</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-emerald-200 mb-1">Enter or Scan USB Barcode Manually</label>
+          <div class="flex gap-2">
+            <input type="text" id="manual-scan-input" placeholder="e.g. 8901001" class="input-mint flex-1 px-3 py-2 rounded-xl text-sm font-mono" />
+            <button onclick="handleManualScanSubmit()" class="btn-3d-gold px-4 py-2 rounded-xl text-xs font-black">Scan</button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-emerald-500/20">
+          <p class="text-[10px] font-bold text-gold-300 uppercase mb-2">Tap to Simulate Barcode Scan</p>
+          <div id="demo-barcode-buttons" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: THERMAL RECEIPT & BARCODE STICKER PRINT ZONE
+       ========================================================= -->
+  <div id="print-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-3d-gold rounded-3xl max-w-md w-full overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="p-3.5 bg-mint-950 border-b border-gold-400/30 flex items-center justify-between no-print">
+        <span class="font-black text-sm text-gold-300 flex items-center gap-2">
+          <i class="fa-solid fa-print"></i>
+          <span id="print-modal-title">Print Preview</span>
+        </span>
+        <button onclick="closePrintModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="print-zone" class="p-5 overflow-y-auto bg-white text-slate-900 font-mono text-xs space-y-3"></div>
+
+      <div class="p-3.5 bg-mint-950 border-t border-emerald-500/25 flex gap-2 no-print">
+        <button onclick="window.print()" class="btn-3d-gold flex-1 py-2.5 rounded-xl font-black text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-print"></i>
+          <span>Print Now</span>
+        </button>
+        <button onclick="closePrintModal()" class="btn-3d-dark px-4 py-2.5 rounded-xl font-bold text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-mint-950/90 border-t border-emerald-500/20 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-emerald-300/80">
+      <p><strong class="text-gold-300">HamroPasal Pro POS</strong> — Dark Mint &amp; Gold 3D Retail Suite (English / Nepali)</p>
+      <p class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1 text-skygreen-400 font-bold"><i class="fa-solid fa-circle text-[8px]"></i> GitHub Pages Ready</span>
+        <button onclick="switchTab('settings')" class="text-gold-300 font-bold hover:underline">Configure eSewa QR</button>
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT ENGINE (ASCII-SAFE UNICODE ESCAPES)
+       ========================================================= -->
+  <script>
+    // 1. BILINGUAL DICTIONARY (Using \uXXXX Unicode escapes so Nepali renders crisply on any server encoding)
+    const i18n = {
+      en: {
+        langToggleLabel: "\u0928\u0947\u092a\u093e\u0932\u0940",
+        tabPos: "POS Billing",
+        tabStore: "Online Store",
+        tabDelivery: "Delivery",
+        tabInventory: "Inventory & Stickers",
+        tabReports: "Udharo & Reports",
+        tabSettings: "eSewa & Settings",
+        btnScan: "Scan",
+        kpiRevenue: "Total Sales",
+        kpiProfit: "Net Profit",
+        kpiDeliveries: "Active Delivery",
+        kpiUdharo: "Udharo (Credit)",
+        kpiLowStock: "Low Stock",
+        btnCameraScan: "Camera Scan",
+        posCartTitle: "POS Billing Cart",
+        btnClear: "Clear",
+        lblSubtotal: "Subtotal",
+        lblDiscount: "Discount",
+        lblVat: "Nepal VAT (13%)",
+        lblGrandTotal: "Grand Total",
+        lblCashReceived: "Cash Received (Rs.)",
+        lblChangeReturn: "Change Return",
+        lblPaymentMethod: "Payment Method",
+        payCash: "Cash",
+        payCredit: "Udharo",
+        qrScanPrompt: "Scan with eSewa / Fonepay to pay exact total",
+        btnCompleteBill: "Generate Bill & Print Receipt",
+        onlineBadge: "Customer Self-Order Portal",
+        onlineHeroTitle: "Order Online with Fast Home Delivery",
+        onlineHeroDesc: "Order groceries and daily essentials from your phone. Pay via Cash on Delivery or scan our eSewa QR code.",
+        btnShareStoreQr: "Customer Store QR",
+        onlineCartTitle: "Online Delivery Cart",
+        lblDeliveryFee: "Delivery Charge",
+        lblTotalPayable: "Total Payable",
+        btnPlaceOnlineOrder: "Place Delivery Order",
+        deliveryHeader: "Live Delivery Status & Rider Dispatch",
+        deliverySubheader: "Track orders by phone or ID and update real-time delivery status.",
+        invFormTitle: "Scan & Add Store Item",
+        lblBarcode: "Barcode / QR SKU *",
+        lblNameEn: "Name (English) *",
+        lblNameNe: "Nepali Name *",
+        lblCategory: "Category",
+        lblEmoji: "Icon / Emoji",
+        lblCostPrice: "Cost Rate (Rs.)",
+        lblPrice: "Selling Price (Rs.) *",
+        lblStock: "Stock Qty *",
+        lblLowAlert: "Low Stock Alert",
+        btnSaveItem: "Save to Store",
+        btnReset: "Reset",
+        btnPrintStickers: "Print Barcode Stickers",
+        thItem: "Product",
+        thBarcode: "Barcode",
+        thPrice: "Cost / Sell",
+        thStock: "Stock",
+        thActions: "Actions",
+        khataTitle: "Customer Udharo (Credit Khata)",
+        salesHistoryTitle: "Sales Bills & Return Manager",
+        esewaSettingsTitle: "eSewa & Digital Wallet QR Setup",
+        btnSaveSettings: "Save eSewa & Shop Settings",
+        phPosSearch: "Search item name or scan barcode...",
+        phCustName: "Customer Name"
+      },
+      ne: {
+        langToggleLabel: "English",
+        tabPos: "\u092a\u0940\u0913\u090f\u0938 \u092c\u093f\u0932\u093f\u0919",
+        tabStore: "\u0905\u0928\u0932\u093e\u0907\u0928 \u092a\u0938\u0932",
+        tabDelivery: "\u0921\u0947\u0932\u093f\u092d\u0930\u0940",
+        tabInventory: "\u0938\u093e\u092e\u093e\u0928 \u0930 \u0938\u094d\u0915\u094d\u092f\u093e\u0928",
+        tabReports: "\u0916\u093e\u0924\u093e \u0930 \u0930\u093f\u092a\u094b\u0930\u094d\u091f",
+        tabSettings: "eSewa \u0930 \u0938\u0947\u091f\u093f\u0919",
+        btnScan: "\u0938\u094d\u0915\u094d\u092f\u093e\u0928",
+        kpiRevenue: "\u0915\u0941\u0932 \u092c\u093f\u0915\u094d\u0930\u0940",
+        kpiProfit: "\u0916\u0941\u0926 \u0928\u093e\u092b\u093e",
+        kpiDeliveries: "\u0938\u0915\u094d\u0930\u093f\u092f \u0921\u0947\u0932\u093f\u092d\u0930\u0940",
+        kpiUdharo: "\u0909\u0927\u093e\u0930\u094b (\u0916\u093e\u0924\u093e)",
+        kpiLowStock: "\u0915\u092e \u0938\u094d\u091f\u0915",
+        btnCameraScan: "\u0915\u094d\u092f\u093e\u092e\u0947\u0930\u093e \u0938\u094d\u0915\u094d\u092f\u093e\u0928",
+        posCartTitle: "\u0939\u093e\u0932\u0915\u094b \u092c\u093f\u0932 \u0915\u093e\u0930\u094d\u091f",
+        btnClear: "\u0916\u093e\u0932\u0940 \u0917\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d",
+        lblSubtotal: "\u091c\u092e\u094d\u092e\u093e \u0930\u0915\u092e",
+        lblDiscount: "\u091b\u0941\u091f",
+        lblVat: "\u092d\u094d\u092f\u093e\u091f (\u0967\u0969% VAT)",
+        lblGrandTotal: "\u0915\u0941\u0932 \u091c\u092e\u094d\u092e\u093e",
+        lblCashReceived: "\u092a\u094d\u0930\u093e\u092a\u094d\u0924 \u0928\u0917\u0926 (\u0930\u0942.)",
+        lblChangeReturn: "\u092b\u093f\u0930\u094d\u0924\u093e \u0930\u0915\u092e",
+        lblPaymentMethod: "\u092d\u0941\u0915\u094d\u0924\u093e\u0928\u0940 \u092e\u093e\u0927\u094d\u092f\u092e",
+        payCash: "\u0928\u0917\u0926",
+        payCredit: "\u0909\u0927\u093e\u0930\u094b",
+        qrScanPrompt: "\u092d\u0941\u0915\u094d\u0924\u093e\u0928\u0940 \u0917\u0930\u094d\u0928 eSewa / Fonepay \u092c\u093e\u091f QR \u0938\u094d\u0915\u094d\u092f\u093e\u0928 \u0917\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d",
+        btnCompleteBill: "\u092c\u093f\u0932 \u092c\u0928\u093e\u0909\u0928\u0941\u0939\u094b\u0938\u094d \u0930 \u0930\u0938\u093f\u0926 \u092a\u094d\u0930\u093f\u0928\u094d\u091f \u0917\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d",
+        onlineBadge: "\u0917\u094d\u0930\u093e\u0939\u0915 \u0905\u0928\u0932\u093e\u0907\u0928 \u0905\u0930\u094d\u0921\u0930 \u092a\u094b\u0930\u094d\u091f\u0932",
+        onlineHeroTitle: "\u0918\u0930\u092e\u0948 \u092c\u0938\u0940 \u0905\u0928\u0932\u093e\u0907\u0928 \u0938\u093e\u092e\u093e\u0928 \u0905\u0930\u094d\u0921\u0930 \u0917\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d",
+        onlineHeroDesc: "\u0915\u093f\u0930\u093e\u0928\u093e \u0924\u0925\u093e \u0926\u0948\u0928\u093f\u0915 \u0938\u093e\u092e\u093e\u0928 \u092e\u094b\u092c\u093e\u0907\u0932\u092c\u093e\u091f\u0948 \u0905\u0930\u094d\u0921\u0930 \u0917\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0921\u0947\u0932\u093f\u092d\u0930\u0940\u092e\u093e \u0928\u0917\u0926 \u0935\u093e eSewa QR \u092e\u093e\u0930\u094d\u092b\u0924 \u092d\u0941\u0915\u094d\u0924\u093e\u0928\u0940\u0964",
+        btnShareStoreQr: "\u092a\u0938\u0932\u0915\u094b QR \u0915\u094b\u0921",
+        onlineCartTitle: "\u0905\u0928\u0932\u093e\u0907\u0928 \u0921\u0947\u0932\u093f\u092d\u0930\u0940 \u0915\u093e\u0930\u094d\u091f",
+        lblDeliveryFee: "\u0921\u0947\u0932\u093f\u092d\u0930\u0940 \u0936\u0941\u0932\u094d\u0915",
+        lblTotalPayable: "\u0924\u093f\u0930\u094d\u0928\u0941\u092a\u0930\u094d\u0928\u0947 \u0915\u0941\u0932 \u0930\u0915\u092e",
+        btnPlaceOnlineOrder: "\u0921\u0947\u0932\u093f\u092d\u0930\u0940 \u0905\u0930\u094d\u0921\u0930 \u092a\u0920\u093e\u0909\u0928\u0941\u0939\u094b\u0938\u094d",
+        deliveryHeader: "\u0932\u093e\u0907\u092d \u0921\u0947\u0932\u093f\u092d\u0930\u0940 \u0938\u094d\u0925\u093f\u0924\u093f \u0930 \u091f\u094d\u0930\u094d\u092f\u093e\u0915\u093f\u0919",
+        deliverySubheader: "\u0917\u094d\u0930\u093e\u0939\u0915\u0915\u094b \u0905\u0930\u094d\u0921\u0930 \u091f\u094d\u0930\u094d\u092f\u093e\u0915 \u0917\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d \u0930 \u0921\u0947\u0932\u093f\u092d\u0930\u0940 \u0938\u094d\u0925\u093f\u0924\u093f \u0905\u092a\u0921\u0947\u091f \u0917\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+        invFormTitle: "\u0938\u094d\u0915\u094d\u092f\u093e\u0928 \u0917\u0930\u0940 \u0938\u093e\u092e\u093e\u0928 \u0925\u092a\u094d\u0928\u0941\u0939\u094b\u0938\u094d",
+        lblBarcode: "\u092c\u093e\u0930\u0915\u094b\u0921 / QR \u0915\u094b\u0921 *",
+        lblNameEn: "\u0938\u093e\u092e\u093e\u0928\u0915\u094b \u0928\u093e\u092e (English) *",
+        lblNameNe: "\u0928\u0947\u092a\u093e\u0932\u0940 \u0928\u093e\u092e *",
+        lblCategory: "\u0935\u0930\u094d\u0917",
+        lblEmoji: "\u0906\u0907\u0915\u0928 / \u0907\u092e\u094b\u091c\u0940",
+        lblCostPrice: "\u0916\u0930\u093f\u0926 \u092e\u0942\u0932\u094d\u092f (\u0930\u0942.)",
+        lblPrice: "\u092c\u093f\u0915\u094d\u0930\u0940 \u092e\u0942\u0932\u094d\u092f (\u0930\u0942.) *",
+        lblStock: "\u0938\u094d\u091f\u0915 \u0938\u0902\u0916\u094d\u092f\u093e *",
+        lblLowAlert: "\u0915\u092e \u0938\u094d\u091f\u0915 \u0938\u0940\u092e\u093e",
+        btnSaveItem: "\u0938\u094d\u091f\u094b\u0930\u092e\u093e \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0917\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d",
+        btnReset: "\u0930\u093f\u0938\u0947\u091f",
+        btnPrintStickers: "\u092c\u093e\u0930\u0915\u094b\u0921 \u0938\u094d\u091f\u093f\u0915\u0930 \u092a\u094d\u0930\u093f\u0928\u094d\u091f",
+        thItem: "\u0938\u093e\u092e\u093e\u0928",
+        thBarcode: "\u092c\u093e\u0930\u0915\u094b\u0921",
+        thPrice: "\u0916\u0930\u093f\u0926 / \u092c\u093f\u0915\u094d\u0930\u0940",
+        thStock: "\u0938\u094d\u091f\u0915",
+        thActions: "\u0915\u093e\u0930\u094d\u092f",
+        khataTitle: "\u0917\u094d\u0930\u093e\u0939\u0915 \u0909\u0927\u093e\u0930\u094b \u0916\u093e\u0924\u093e",
+        salesHistoryTitle: "\u092c\u093f\u0915\u094d\u0930\u0940 \u092c\u093f\u0932 \u0930 \u092b\u093f\u0930\u094d\u0924\u093e \u0935\u094d\u092f\u0935\u0938\u094d\u0925\u093e\u092a\u0928",
+        esewaSettingsTitle: "eSewa \u0930 \u0921\u093f\u091c\u093f\u091f\u0932 \u0935\u093e\u0932\u0947\u091f QR \u0938\u0947\u091f\u093f\u0919",
+        btnSaveSettings: "eSewa \u0930 \u092a\u0938\u0932 \u0938\u0947\u091f\u093f\u0919 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0917\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d",
+        phPosSearch: "\u0938\u093e\u092e\u093e\u0928\u0915\u094b \u0928\u093e\u092e \u0916\u094b\u091c\u094d\u0928\u0941\u0939\u094b\u0938\u094d \u0935\u093e \u0938\u094d\u0915\u094d\u092f\u093e\u0928 \u0917\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d...",
+        phCustName: "\u0917\u094d\u0930\u093e\u0939\u0915\u0915\u094b \u0928\u093e\u092e"
+      }
+    };
+
+    const categoryLabels = {
+      All: { en: "All Items", ne: "\u0938\u092c\u0948 \u0938\u093e\u092e\u093e\u0928" },
+      Groceries: { en: "Groceries", ne: "\u0915\u093f\u0930\u093e\u0928\u093e" },
+      Beverages: { en: "Beverages", ne: "\u092a\u0947\u092f \u092a\u0926\u093e\u0930\u094d\u0925" },
+      Snacks: { en: "Snacks", ne: "\u0916\u093e\u091c\u093e" },
+      "Personal Care": { en: "Personal Care", ne: "\u0939\u0947\u0930\u091a\u093e\u0939" },
+      Electronics: { en: "Electronics", ne: "\u0907\u0932\u0947\u0915\u094d\u091f\u094d\u0930\u094b\u0928\u093f\u0915\u094d\u0938" }
+    };
+
+    // 2. DEFAULT SETTINGS & DATA (All Nepali strings use ASCII \uXXXX escapes)
+    const defaultSettings = {
+      shopNameEn: "HamroPasal Pro",
+      shopNameNe: "\u0939\u093e\u092e\u094d\u0930\u094b \u092a\u0938\u0932 \u092a\u094d\u0930\u094b",
+      address: "New Baneshwor, Kathmandu",
+      panPhone: "PAN: 609874512 | Tel: 01-4789123",
+      receiptFooter: "\u0927\u0928\u094d\u092f\u0935\u093e\u0926! \u092b\u0947\u0930\u0940 \u0906\u0909\u0928\u0941\u0939\u094b\u0932\u093e / Thank you for shopping!",
+      esewaId: "9841000000",
+      esewaName: "HamroPasal Retail Store",
+      fonepayId: "FP-99201",
+      khaltiId: "9841000000",
+      customQrImage: ""
+    };
+
+    const defaultProducts = [
+      { id: "P101", barcode: "8901001", nameEn: "Wai Wai Chicken Noodles", nameNe: "\u0935\u093e\u0907 \u0935\u093e\u0907 \u091a\u093e\u0909\u091a\u093e\u0909", category: "Snacks", cost: 19, price: 25, stock: 120, lowAlert: 20, emoji: "\ud83c\udf5c" },
+      { id: "P102", barcode: "8901002", nameEn: "Ilam Masala Chiya (500g)", nameNe: "\u0907\u0932\u093e\u092e \u092e\u0938\u0932\u093e \u091a\u093f\u092f\u093e\u092a\u0924\u094d\u0924\u0940", category: "Beverages", cost: 250, price: 320, stock: 35, lowAlert: 10, emoji: "\ud83e\uded6" },
+      { id: "P103", barcode: "8901003", nameEn: "Thakali Basmati Rice (5kg)", nameNe: "\u0925\u0915\u093e\u0932\u0940 \u092c\u093e\u0938\u092e\u0924\u0940 \u091a\u093e\u092e\u0932 \u096b \u0915\u0947\u091c\u0940", category: "Groceries", cost: 980, price: 1150, stock: 18, lowAlert: 5, emoji: "\ud83c\udf3e" },
+      { id: "P104", barcode: "8901004", nameEn: "Pure Mustard Oil (1L)", nameNe: "\u0936\u0941\u0926\u094d\u0927 \u0924\u094b\u0930\u0940\u0915\u094b \u0924\u0947\u0932 \u0967 \u0932\u093f\u091f\u0930", category: "Groceries", cost: 255, price: 295, stock: 8, lowAlert: 10, emoji: "\ud83e\uded7" },
+      { id: "P105", barcode: "8901005", nameEn: "DDC Fresh Milk (500ml)", nameNe: "\u0921\u0940\u0921\u0940\u0938\u0940 \u0924\u093e\u091c\u093e \u0926\u0942\u0927", category: "Beverages", cost: 43, price: 50, stock: 40, lowAlert: 12, emoji: "\ud83e\udd5b" },
+      { id: "P106", barcode: "8901006", nameEn: "Dairy Milk Silk", nameNe: "\u0921\u0947\u0930\u0940 \u092e\u093f\u0932\u094d\u0915 \u091a\u0915\u0932\u0947\u091f", category: "Snacks", cost: 145, price: 180, stock: 24, lowAlert: 8, emoji: "\ud83c\udf6b" },
+      { id: "P107", barcode: "8901007", nameEn: "Herbal Neem Soap", nameNe: "\u0939\u0930\u094d\u092c\u0932 \u0928\u0940\u092e \u0938\u093e\u092c\u0941\u0928", category: "Personal Care", cost: 48, price: 65, stock: 45, lowAlert: 10, emoji: "\ud83e\uddfc" },
+      { id: "P108", barcode: "8901008", nameEn: "USB-C Fast Charger 25W", nameNe: "\u092b\u093e\u0938\u094d\u091f \u091a\u093e\u0930\u094d\u091c\u0930 \u0968\u096b \u0935\u093e\u091f", category: "Electronics", cost: 680, price: 950, stock: 6, lowAlert: 5, emoji: "\ud83d\udd0c" }
+    ];
+
+    const defaultDeliveries = [
+      {
+        orderId: "ORD-8421",
+        customerName: "Sita Sharma (\u0938\u0940\u0924\u093e \u0936\u0930\u094d\u092e\u093e)",
+        phone: "9841234567",
+        city: "Kathmandu",
+        address: "New Baneshwor, Shankhamul Marg",
+        payment: "Cash on Delivery",
+        txnId: "",
+        status: "Out for Delivery",
+        createdAt: "10:15 AM",
+        total: 1520,
+        items: [
+          { id: "P103", nameEn: "Thakali Basmati Rice (5kg)", nameNe: "\u0925\u0915\u093e\u0932\u0940 \u092c\u093e\u0938\u092e\u0924\u0940 \u091a\u093e\u092e\u0932 \u096b \u0915\u0947\u091c\u0940", qty: 1, price: 1150, cost: 980 },
+          { id: "P102", nameEn: "Ilam Masala Chiya (500g)", nameNe: "\u0907\u0932\u093e\u092e \u092e\u0938\u0932\u093e \u091a\u093f\u092f\u093e\u092a\u0924\u094d\u0924\u0940", qty: 1, price: 320, cost: 250 }
+        ]
+      }
+    ];
+
+    const defaultKhata = [
+      { id: "K1", name: "Hari Bahadur KC", phone: "9841556677", due: 1450, lastNote: "Groceries on Udharo" }
+    ];
+
+    // 3. STATE MANAGEMENT (Uses v2 storage keys to ensure clean UTF-8/Unicode initialization)
+    let state = {
+      lang: localStorage.getItem("hp3d_v2_lang") || "en",
+      settings: JSON.parse(localStorage.getItem("hp3d_v2_settings")) || defaultSettings,
+      products: JSON.parse(localStorage.getItem("hp3d_v2_products")) || defaultProducts,
+      posCart: [],
+      onlineCart: [],
+      deliveries: JSON.parse(localStorage.getItem("hp3d_v2_deliveries")) || defaultDeliveries,
+      salesHistory: JSON.parse(localStorage.getItem("hp3d_v2_sales")) || [
+        { billNo: "INV-1000", total: 1470, profit: 240, customer: "Walk-in Customer", payment: "Cash", date: new Date().toLocaleDateString(), returned: false, items: [] }
+      ],
+      khata: JSON.parse(localStorage.getItem("hp3d_v2_khata")) || defaultKhata,
+      selectedCategory: "All",
+      paymentMethod: "Cash",
+      scannerMode: "pos",
+      html5QrScanner: null,
+      scanLock: false
+    };
+
+    function saveState() {
+      localStorage.setItem("hp3d_v2_lang", state.lang);
+      localStorage.setItem("hp3d_v2_settings", JSON.stringify(state.settings));
+      localStorage.setItem("hp3d_v2_products", JSON.stringify(state.products));
+      localStorage.setItem("hp3d_v2_deliveries", JSON.stringify(state.deliveries));
+      localStorage.setItem("hp3d_v2_sales", JSON.stringify(state.salesHistory));
+      localStorage.setItem("hp3d_v2_khata", JSON.stringify(state.khata));
+      updateKpis();
+    }
+
+    // 4. INITIALIZATION
+    window.onload = function () {
+      applyLanguage();
+      populateSettingsForm();
+      populateOnlineCategories();
+      renderAll();
+    };
+
+    function renderAll() {
+      updateBrandHeader();
+      renderPosCategories();
+      renderPosProducts();
+      renderPosCart();
+      renderOnlineStore();
+      renderOnlineCart();
+      renderDeliveries();
+      renderInventoryTable();
+      renderReportsAndKhata();
+      updateKpis();
+    }
+
+    function updateBrandHeader() {
+      document.getElementById("header-shop-name").textContent =
+        state.lang === "ne" ? state.settings.shopNameNe : state.settings.shopNameEn;
+      document.getElementById("pos-esewa-id-label").textContent = `ID: ${state.settings.esewaId}`;
+      document.getElementById("pos-esewa-name-label").textContent = state.settings.esewaName;
+      document.getElementById("online-esewa-id").textContent = `ID: ${state.settings.esewaId}`;
+    }
+
+    // 5. LANGUAGE & NAVIGATION
+    function toggleLanguage() {
+      state.lang = state.lang === "en" ? "ne" : "en";
+      saveState();
+      applyLanguage();
+      renderAll();
+      showToast(
+        state.lang === "ne"
+          ? "\u092d\u093e\u0937\u093e \u0928\u0947\u092a\u093e\u0932\u0940\u092e\u093e \u092a\u0930\u093f\u0935\u0930\u094d\u0924\u0928 \u0917\u0930\u093f\u092f\u094b"
+          : "Language switched to English",
+        "info"
+      );
+    }
+
+    function applyLanguage() {
+      const dict = i18n[state.lang];
+      document.getElementById("lang-label").textContent = dict.langToggleLabel;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) el.placeholder = dict[key];
+      });
+    }
+
+    function t(key) {
+      return i18n[state.lang][key] || key;
+    }
+
+    function getProductName(p) {
+      return state.lang === "ne" ? p.nameNe : p.nameEn;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.remove("btn-3d-sky");
+        btn.classList.add("text-emerald-200");
+      });
+      const activeDesk = document.getElementById(`nav-${tabName}`);
+      if (activeDesk) {
+        activeDesk.classList.add("btn-3d-sky");
+        activeDesk.classList.remove("text-emerald-200");
+      }
+
+      document.querySelectorAll(".m-nav-btn").forEach(btn => {
+        btn.classList.remove("btn-3d-sky");
+        btn.classList.add("btn-3d-dark");
+      });
+      const activeMob = document.getElementById(`m-nav-${tabName}`);
+      if (activeMob) {
+        activeMob.classList.add("btn-3d-sky");
+        activeMob.classList.remove("btn-3d-dark");
+      }
+
+      if (tabName === "settings") {
+        renderSettingsQrPreview();
+      }
+    }
+
+    // 6. KPI UPDATER
+    function updateKpis() {
+      const validSales = state.salesHistory.filter(s => !s.returned);
+      const totalRev = validSales.reduce((s, item) => s + Number(item.total || 0), 0);
+      const totalProfit = validSales.reduce((s, item) => s + Number(item.profit || 0), 0);
+      const activeDeliv = state.deliveries.filter(d => d.status !== "Delivered" && d.status !== "Cancelled").length;
+      const totalUdharo = state.khata.reduce((s, k) => s + Number(k.due || 0), 0);
+      const lowStock = state.products.filter(p => p.stock <= p.lowAlert).length;
+
+      document.getElementById("kpi-revenue").textContent = `Rs. ${totalRev.toLocaleString()}`;
+      document.getElementById("kpi-profit").textContent = `Rs. ${totalProfit.toLocaleString()}`;
+      document.getElementById("kpi-deliveries").textContent = activeDeliv;
+      document.getElementById("kpi-udharo").textContent = `Rs. ${totalUdharo.toLocaleString()}`;
+      document.getElementById("kpi-low-stock").textContent = lowStock;
+
+      document.getElementById("delivery-badge").textContent = activeDeliv;
+      document.getElementById("m-delivery-badge").textContent = activeDeliv;
+
+      const onlineQty = state.onlineCart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("online-cart-badge").textContent = onlineQty;
+      document.getElementById("m-online-cart-badge").textContent = onlineQty;
+    }
+
+    // 7. POS BILLING ENGINE
+    function renderPosCategories() {
+      const container = document.getElementById("pos-categories");
+      container.innerHTML = Object.keys(categoryLabels).map(cat => {
+        const active = state.selectedCategory === cat;
+        return `
+          <button onclick="setPosCategory('${cat}')" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${
+            active ? "btn-3d-gold" : "btn-3d-dark text-emerald-200"
+          }">
+            ${categoryLabels[cat][state.lang]}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setPosCategory(cat) {
+      state.selectedCategory = cat;
+      renderPosCategories();
+      renderPosProducts();
+    }
+
+    function renderPosProducts() {
+      const q = document.getElementById("pos-search").value.toLowerCase().trim();
+      const grid = document.getElementById("pos-product-grid");
+      const filtered = state.products.filter(p => {
+        const matchCat = state.selectedCategory === "All" || p.category === state.selectedCategory;
+        const matchQ = p.nameEn.toLowerCase().includes(q) || p.nameNe.toLowerCase().includes(q) || p.barcode.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const out = p.stock <= 0;
+        const low = p.stock > 0 && p.stock <= p.lowAlert;
+        return `
+          <button onclick="addToPosCart('${p.id}')" ${out ? "disabled" : ""} class="card-3d text-left p-3.5 rounded-2xl flex flex-col justify-between transition group ${out ? "opacity-50 cursor-not-allowed" : "hover:border-gold-400 active:translate-y-1"}">
+            <div>
+              <div class="flex items-start justify-between gap-1 mb-2">
+                <span class="text-2xl bg-mint-950/90 w-11 h-11 rounded-xl flex items-center justify-center border border-emerald-500/25 shadow-inner">${p.emoji || "\ud83d\udce6"}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                  out ? "bg-rose-500/25 text-rose-300 border border-rose-400/40" : low ? "bg-gold-400/20 text-gold-300 border border-gold-400/40" : "bg-skygreen-500/20 text-skygreen-300 border border-skygreen-400/30"
+                }">
+                  ${out ? "0 left" : `${p.stock} left`}
+                </span>
+              </div>
+              <h3 class="font-bold text-xs sm:text-sm text-white line-clamp-1">${getProductName(p)}</h3>
+              <p class="text-[11px] text-emerald-300/70 line-clamp-1">${state.lang === "en" ? p.nameNe : p.nameEn}</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-emerald-500/20 flex items-center justify-between">
+              <span class="font-black text-gold-400 text-sm">Rs. ${p.price}</span>
+              <span class="w-7 h-7 rounded-lg btn-3d-sky flex items-center justify-center text-xs">
+                <i class="fa-solid fa-plus"></i>
+              </span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function addToPosCart(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod || prod.stock <= 0) {
+        showToast("Item out of stock!", "error");
+        return;
+      }
+      const existing = state.posCart.find(i => i.id === productId);
+      if (existing) {
+        if (existing.qty >= prod.stock) {
+          showToast(`Max available stock is ${prod.stock}`, "warning");
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        state.posCart.push({ ...prod, qty: 1 });
+      }
+      renderPosCart();
+    }
+
+    function updatePosCartQty(productId, delta) {
+      const idx = state.posCart.findIndex(i => i.id === productId);
+      if (idx === -1) return;
+      const prod = state.products.find(p => p.id === productId);
+      const newQty = state.posCart[idx].qty + delta;
+      if (newQty <= 0) {
+        state.posCart.splice(idx, 1);
+      } else if (prod && newQty > prod.stock) {
+        showToast(`Only ${prod.stock} in stock`, "warning");
+        return;
+      } else {
+        state.posCart[idx].qty = newQty;
+      }
+      renderPosCart();
+    }
+
+    function clearPosCart() {
+      state.posCart = [];
+      document.getElementById("pos-discount").value = 0;
+      document.getElementById("pos-cash-received").value = "";
+      renderPosCart();
+    }
+
+    function renderPosCart() {
+      const container = document.getElementById("pos-cart-items");
+      if (state.posCart.length === 0) {
+        container.innerHTML = `<div class="py-10 text-center text-emerald-300/60 text-xs">Cart is empty. Tap items or scan barcode.</div>`;
+        updatePosTotals();
+        return;
+      }
+
+      container.innerHTML = state.posCart.map(item => `
+        <div class="py-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <p class="font-bold text-xs text-white truncate">${getProductName(item)}</p>
+            <p class="text-[11px] text-emerald-300/80">Rs. ${item.price} &times; ${item.qty} = <strong class="text-gold-300">Rs. ${item.price * item.qty}</strong></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="updatePosCartQty('${item.id}', -1)" class="btn-3d-dark w-7 h-7 rounded-lg font-black text-xs flex items-center justify-center">-</button>
+            <span class="w-6 text-center text-xs font-black text-white">${item.qty}</span>
+            <button onclick="updatePosCartQty('${item.id}', 1)" class="btn-3d-dark w-7 h-7 rounded-lg font-black text-xs flex items-center justify-center">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      updatePosTotals();
+    }
+
+    function updatePosTotals() {
+      const subtotal = state.posCart.reduce((s, i) => s + i.price * i.qty, 0);
+      const discType = document.getElementById("pos-discount-type").value;
+      const discInput = Math.max(0, Number(document.getElementById("pos-discount").value) || 0);
+      const discount = discType === "percent" ? Math.round((subtotal * Math.min(100, discInput)) / 100) : Math.min(subtotal, discInput);
+      const taxable = Math.max(0, subtotal - discount);
+      const vatEnabled = document.getElementById("pos-vat-toggle").checked;
+      const vat = vatEnabled ? Math.round(taxable * 0.13) : 0;
+      const grandTotal = taxable + vat;
+
+      document.getElementById("pos-subtotal").textContent = `Rs. ${subtotal.toLocaleString()}`;
+      document.getElementById("pos-vat-amount").textContent = `Rs. ${vat.toLocaleString()}`;
+      document.getElementById("pos-grand-total").textContent = `Rs. ${grandTotal.toLocaleString()}`;
+
+      updateChangeReturn();
+      if (state.paymentMethod.includes("QR")) {
+        renderCheckoutQr("pos-qr-display-wrapper", grandTotal);
+      }
+      return { subtotal, discount, vat, grandTotal };
+    }
+
+    function updateChangeReturn() {
+      const totalText = document.getElementById("pos-grand-total").textContent.replace(/[^\d]/g, "");
+      const grandTotal = Number(totalText) || 0;
+      const received = Number(document.getElementById("pos-cash-received").value) || 0;
+      const change = Math.max(0, received - grandTotal);
+      document.getElementById("pos-change-return").textContent = `Rs. ${change.toLocaleString()}`;
+    }
+
+    function selectPaymentMethod(method) {
+      state.paymentMethod = method;
+      document.querySelectorAll(".pay-method-btn").forEach(btn => {
+        btn.classList.remove("btn-3d-sky", "btn-3d-gold");
+        btn.classList.add("btn-3d-dark");
+      });
+
+      const key = method === "Cash" ? "pay-Cash" : method.includes("QR") ? "pay-QR" : method.includes("Card") ? "pay-Card" : "pay-Credit";
+      const activeBtn = document.getElementById(key);
+      if (activeBtn) {
+        activeBtn.classList.remove("btn-3d-dark");
+        activeBtn.classList.add(method.includes("QR") ? "btn-3d-gold" : "btn-3d-sky");
+      }
+
+      document.getElementById("cash-tender-box").classList.toggle("hidden", method !== "Cash");
+      const qrBox = document.getElementById("pos-qr-payment-box");
+      if (method.includes("QR")) {
+        qrBox.classList.remove("hidden");
+        const { grandTotal } = updatePosTotals();
+        renderCheckoutQr("pos-qr-display-wrapper", grandTotal);
+      } else {
+        qrBox.classList.add("hidden");
+      }
+    }
+
+    function renderCheckoutQr(containerId, amount) {
+      const wrapper = document.getElementById(containerId);
+      if (!wrapper) return;
+      wrapper.innerHTML = "";
+
+      if (state.settings.customQrImage) {
+        const img = document.createElement("img");
+        img.src = state.settings.customQrImage;
+        img.alt = "eSewa QR";
+        img.className = "w-full h-full object-contain";
+        wrapper.appendChild(img);
+      } else {
+        new QRCode(wrapper, {
+          text: `esewa://pay?id=${state.settings.esewaId}&name=${encodeURIComponent(state.settings.esewaName)}&amt=${amount}`,
+          width: 82,
+          height: 82
+        });
+      }
+    }
+
+    function completePosCheckout() {
+      if (state.posCart.length === 0) {
+        showToast("POS cart is empty!", "warning");
+        return;
+      }
+
+      const custName = document.getElementById("pos-cust-name").value.trim() || "Walk-in Customer";
+      const custPhone = document.getElementById("pos-cust-phone").value.trim();
+
+      if (state.paymentMethod === "Credit (Udharo)" && custName === "Walk-in Customer") {
+        showToast("Please enter Customer Name for Udharo (Credit) bill!", "warning");
+        document.getElementById("pos-cust-name").focus();
+        return;
+      }
+
+      const { subtotal, discount, vat, grandTotal } = updatePosTotals();
+      const billNo = "INV-" + Math.floor(1000 + Math.random() * 9000);
+
+      let totalCost = 0;
+      state.posCart.forEach(item => {
+        totalCost += (Number(item.cost) || 0) * item.qty;
+        const prod = state.products.find(p => p.id === item.id);
+        if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
+      });
+      const profit = Math.max(0, subtotal - discount - totalCost);
+
+      if (state.paymentMethod === "Credit (Udharo)") {
+        const existingKhata = state.khata.find(k => k.name.toLowerCase() === custName.toLowerCase() || (custPhone && k.phone === custPhone));
+        if (existingKhata) {
+          existingKhata.due += grandTotal;
+          existingKhata.lastNote = `Bill ${billNo} (+Rs. ${grandTotal})`;
+        } else {
+          state.khata.unshift({
+            id: "K" + Date.now(),
+            name: custName,
+            phone: custPhone || "N/A",
+            due: grandTotal,
+            lastNote: `Bill ${billNo}`
+          });
+        }
+      }
+
+      const saleRecord = {
+        billNo,
+        subtotal,
+        discount,
+        vat,
+        total: grandTotal,
+        profit,
+        customer: custName,
+        phone: custPhone,
+        payment: state.paymentMethod,
+        date: new Date().toLocaleString(),
+        returned: false,
+        items: JSON.parse(JSON.stringify(state.posCart))
+      };
+
+      state.salesHistory.unshift(saleRecord);
+      state.posCart = [];
+      document.getElementById("pos-cust-name").value = "";
+      document.getElementById("pos-cust-phone").value = "";
+      document.getElementById("pos-discount").value = 0;
+      document.getElementById("pos-cash-received").value = "";
+
+      saveState();
+      renderAll();
+      openReceiptPreview(saleRecord);
+      showToast(`Bill ${billNo} generated!`, "success");
+    }
+
+    function openReceiptPreview(sale) {
+      document.getElementById("print-modal-title").textContent = `Tax Receipt (${sale.billNo})`;
+      const zone = document.getElementById("print-zone");
+      zone.innerHTML = `
+        <div class="text-center border-b border-dashed border-slate-400 pb-3">
+          <h3 class="font-black text-base uppercase">${state.settings.shopNameEn}</h3>
+          <p class="text-xs font-bold">${state.settings.shopNameNe}</p>
+          <p class="text-[11px] text-slate-600">${state.settings.address}</p>
+          <p class="text-[11px] text-slate-600">${state.settings.panPhone}</p>
+        </div>
+        <div class="flex justify-between text-[11px] text-slate-700">
+          <div>
+            <p>Bill: <strong>${sale.billNo}</strong></p>
+            <p>Cust: ${sale.customer}</p>
+          </div>
+          <div class="text-right">
+            <p>${sale.date}</p>
+            <p>Pay: <strong>${sale.payment}</strong></p>
+          </div>
+        </div>
+        <table class="w-full text-left border-t border-b border-dashed border-slate-400 py-1.5">
+          <thead>
+            <tr class="text-[10px] text-slate-500 border-b border-slate-200">
+              <th class="py-1">Item</th>
+              <th class="py-1 text-center">Qty</th>
+              <th class="py-1 text-right">Amt</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${(sale.items || []).map(i => `
+              <tr>
+                <td class="py-1">${getProductName(i)}</td>
+                <td class="py-1 text-center">${i.qty}</td>
+                <td class="py-1 text-right">Rs. ${i.price * i.qty}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+        <div class="space-y-1 text-right text-xs">
+          <p>Subtotal: Rs. ${sale.subtotal || sale.total}</p>
+          <p>Discount: Rs. ${sale.discount || 0}</p>
+          <p>VAT (13%): Rs. ${sale.vat || 0}</p>
+          <p class="text-sm font-black border-t border-slate-400 pt-1">TOTAL: Rs. ${sale.total}</p>
+        </div>
+        <div class="pt-2 flex flex-col items-center justify-center border-t border-dashed border-slate-400 text-center">
+          <div id="modal-receipt-qr" class="my-1.5 p-1 bg-white border border-slate-200 rounded"></div>
+          <p class="text-[10px] text-slate-600">${state.settings.receiptFooter}</p>
+        </div>
+      `;
+
+      document.getElementById("print-modal").classList.remove("hidden");
+      setTimeout(() => {
+        const qrEl = document.getElementById("modal-receipt-qr");
+        if (qrEl) {
+          qrEl.innerHTML = "";
+          new QRCode(qrEl, { text: `BILL:${sale.billNo}|NPR:${sale.total}`, width: 72, height: 72 });
+        }
+      }, 40);
+    }
+
+    function closePrintModal() {
+      document.getElementById("print-modal").classList.add("hidden");
+    }
+
+    // 8. ONLINE STORE & DELIVERY CART
+    function populateOnlineCategories() {
+      const sel = document.getElementById("store-category-filter");
+      sel.innerHTML = Object.keys(categoryLabels).map(c =>
+        `<option value="${c}">${categoryLabels[c].en} / ${categoryLabels[c].ne}</option>`
+      ).join("");
+    }
+
+    function renderOnlineStore() {
+      const q = document.getElementById("store-search").value.toLowerCase().trim();
+      const cat = document.getElementById("store-category-filter").value;
+      const grid = document.getElementById("online-store-grid");
+
+      const filtered = state.products.filter(p => {
+        const matchCat = cat === "All" || p.category === cat;
+        const matchQ = p.nameEn.toLowerCase().includes(q) || p.nameNe.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const out = p.stock <= 0;
+        return `
+          <div class="card-3d rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-3xl bg-mint-950/90 w-12 h-12 rounded-2xl flex items-center justify-center border border-emerald-500/25">${p.emoji || "\ud83d\udce6"}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gold-400/15 text-gold-300 border border-gold-400/30">
+                  ${categoryLabels[p.category] ? categoryLabels[p.category][state.lang] : p.category}
+                </span>
+              </div>
+              <h4 class="font-bold text-sm text-white">${getProductName(p)}</h4>
+              <p class="text-xs text-emerald-300/70 mt-0.5">${state.lang === "en" ? p.nameNe : p.nameEn}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-emerald-500/20 flex items-center justify-between">
+              <div>
+                <span class="text-base font-black text-gold-400">Rs. ${p.price}</span>
+                <p class="text-[10px] ${out ? "text-rose-400 font-bold" : "text-skygreen-400"}">${out ? "Out of Stock" : "In Stock"}</p>
+              </div>
+              <button onclick="addToOnlineCart('${p.id}')" ${out ? "disabled" : ""} class="${out ? "opacity-40 cursor-not-allowed btn-3d-dark" : "btn-3d-sky"} px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5">
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToOnlineCart(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod || prod.stock <= 0) return;
+      const existing = state.onlineCart.find(i => i.id === id);
+      if (existing) {
+        if (existing.qty >= prod.stock) {
+          showToast(`Only ${prod.stock} available`, "warning");
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        state.onlineCart.push({ ...prod, qty: 1 });
+      }
+      renderOnlineCart();
+      updateKpis();
+      showToast(`${getProductName(prod)} added to online cart`, "success");
+    }
+
+    function updateOnlineCartQty(id, delta) {
+      const idx = state.onlineCart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const newQty = state.onlineCart[idx].qty + delta;
+      if (newQty <= 0) state.onlineCart.splice(idx, 1);
+      else state.onlineCart[idx].qty = newQty;
+      renderOnlineCart();
+      updateKpis();
+    }
+
+    function renderOnlineCart() {
+      const container = document.getElementById("online-cart-items");
+      const count = state.onlineCart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("online-cart-count-label").textContent = `${count} items`;
+
+      if (state.onlineCart.length === 0) {
+        container.innerHTML = `<p class="py-8 text-center text-xs text-emerald-300/60">Your online delivery basket is empty.</p>`;
+        document.getElementById("online-cart-total").textContent = "Rs. 0";
+        return;
+      }
+
+      const sub = state.onlineCart.reduce((s, i) => s + i.price * i.qty, 0);
+      const total = sub + 50;
+      document.getElementById("online-cart-total").textContent = `Rs. ${total.toLocaleString()}`;
+
+      container.innerHTML = state.onlineCart.map(item => `
+        <div class="py-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-bold text-xs text-white truncate">${getProductName(item)}</p>
+            <p class="text-[11px] text-emerald-300/80">Rs. ${item.price} &times; ${item.qty}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="updateOnlineCartQty('${item.id}', -1)" class="btn-3d-dark w-6 h-6 rounded text-xs font-black">-</button>
+            <span class="text-xs font-black w-5 text-center text-white">${item.qty}</span>
+            <button onclick="updateOnlineCartQty('${item.id}', 1)" class="btn-3d-dark w-6 h-6 rounded text-xs font-black">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      if (document.getElementById("online-payment").value.includes("eSewa")) {
+        renderCheckoutQr("online-qr-preview", total);
+      }
+    }
+
+    function toggleOnlineEsewaBox() {
+      const val = document.getElementById("online-payment").value;
+      const box = document.getElementById("online-esewa-box");
+      if (val.includes("eSewa")) {
+        box.classList.remove("hidden");
+        const sub = state.onlineCart.reduce((s, i) => s + i.price * i.qty, 0);
+        renderCheckoutQr("online-qr-preview", sub + 50);
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    function placeOnlineOrder(e) {
+      e.preventDefault();
+      if (state.onlineCart.length === 0) {
+        showToast("Your online cart is empty!", "warning");
+        return;
+      }
+
+      const name = document.getElementById("online-name").value.trim();
+      const phone = document.getElementById("online-phone").value.trim();
+      const city = document.getElementById("online-city").value;
+      const address = document.getElementById("online-address").value.trim();
+      const payment = document.getElementById("online-payment").value;
+      const txnId = document.getElementById("online-txn-id").value.trim();
+
+      const itemsSub = state.onlineCart.reduce((s, i) => s + i.price * i.qty, 0);
+      const grandTotal = itemsSub + 50;
+      const orderId = "ORD-" + Math.floor(1000 + Math.random() * 9000);
+
+      state.onlineCart.forEach(c => {
+        const prod = state.products.find(p => p.id === c.id);
+        if (prod) prod.stock = Math.max(0, prod.stock - c.qty);
+      });
+
+      state.deliveries.unshift({
+        orderId,
+        customerName: name,
+        phone,
+        city,
+        address,
+        payment,
+        txnId,
+        status: "Pending",
+        createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        total: grandTotal,
+        items: JSON.parse(JSON.stringify(state.onlineCart))
+      });
+
+      state.onlineCart = [];
+      e.target.reset();
+      document.getElementById("online-esewa-box").classList.add("hidden");
+
+      saveState();
+      renderAll();
+      switchTab("delivery");
+      showToast(`Order ${orderId} placed! Track delivery status live.`, "success");
+    }
+
+    function openShopQrShareModal() {
+      document.getElementById("print-modal-title").textContent = "Customer Online Store QR Poster";
+      document.getElementById("print-zone").innerHTML = `
+        <div class="text-center space-y-3 py-4">
+          <h3 class="font-black text-lg uppercase">${state.settings.shopNameEn}</h3>
+          <p class="text-xs text-slate-600">Scan with your phone camera to order online for Home Delivery!</p>
+          <div id="share-store-qr-box" class="inline-block p-3 border-2 border-slate-900 rounded-2xl"></div>
+          <p class="text-xs font-bold">eSewa ID: ${state.settings.esewaId}</p>
+        </div>
+      `;
+      document.getElementById("print-modal").classList.remove("hidden");
+      setTimeout(() => {
+        const el = document.getElementById("share-store-qr-box");
+        if (el) {
+          el.innerHTML = "";
+          new QRCode(el, { text: window.location.href, width: 160, height: 160 });
+        }
+      }, 40);
+    }
+
+    // 9. DELIVERY TRACKER
+    const deliveryStages = ["Pending", "Packed", "Out for Delivery", "Delivered"];
+
+    function renderDeliveries() {
+      const q = document.getElementById("delivery-search").value.toLowerCase().trim();
+      const filter = document.getElementById("delivery-status-filter").value;
+      const container = document.getElementById("delivery-list");
+
+      const filtered = state.deliveries.filter(d => {
+        const matchSt = filter === "All" || d.status === filter;
+        const matchQ = d.orderId.toLowerCase().includes(q) || d.phone.includes(q) || d.customerName.toLowerCase().includes(q);
+        return matchSt && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full card-3d p-8 rounded-2xl text-center text-emerald-300/70 text-sm">No delivery orders found.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(order => {
+        const curIdx = deliveryStages.indexOf(order.status);
+        const isDone = order.status === "Delivered";
+        return `
+          <div class="card-3d rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono font-black text-sm text-gold-400">${order.orderId}</span>
+                  <span class="text-[11px] text-emerald-300/70">&bull; ${order.createdAt}</span>
+                </div>
+                <h3 class="font-bold text-white text-sm mt-0.5">${order.customerName}</h3>
+                <p class="text-xs text-emerald-200"><i class="fa-solid fa-phone text-skygreen-400 mr-1"></i>${order.phone}</p>
+                <p class="text-xs text-emerald-200 mt-0.5"><i class="fa-solid fa-location-dot text-gold-400 mr-1"></i>${order.city} — ${order.address}</p>
+              </div>
+              <div class="text-right">
+                <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-black ${
+                  isDone ? "bg-skygreen-500/20 text-skygreen-300 border border-skygreen-400/40" : "bg-gold-400/20 text-gold-300 border border-gold-400/40"
+                }">${order.status}</span>
+                <p class="font-black text-gold-400 text-sm mt-1">Rs. ${order.total.toLocaleString()}</p>
+                <p class="text-[10px] text-emerald-300">${order.payment} ${order.txnId ? `(${order.txnId})` : ""}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5">
+              ${deliveryStages.map((st, idx) => `
+                <div class="flex flex-col gap-1">
+                  <div class="h-2 rounded-full ${idx <= curIdx ? (isDone ? "bg-skygreen-400" : "bg-gold-400") : "bg-mint-950"}"></div>
+                  <span class="text-[10px] font-bold truncate ${idx <= curIdx ? "text-white" : "text-emerald-300/40"}">${st}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="bg-mint-950/75 p-2.5 rounded-xl text-xs text-emerald-200 space-y-1 border border-emerald-500/15">
+              ${order.items.map(it => `
+                <div class="flex justify-between">
+                  <span>${getProductName(it)} &times; ${it.qty}</span>
+                  <span class="font-bold text-white">Rs. ${it.price * it.qty}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
+              <div class="flex flex-wrap gap-1.5">
+                ${deliveryStages.map(st => `
+                  <button onclick="updateDeliveryStatus('${order.orderId}', '${st}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${
+                    order.status === st ? "btn-3d-gold" : "btn-3d-dark text-emerald-200"
+                  }">${st}</button>
+                `).join("")}
+              </div>
+              <button onclick="updateDeliveryStatus('${order.orderId}', 'Cancelled')" class="text-[11px] text-rose-300 hover:underline px-2">Cancel</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateDeliveryStatus(orderId, newStatus) {
+      const order = state.deliveries.find(o => o.orderId === orderId);
+      if (!order) return;
+      const wasDelivered = order.status === "Delivered";
+      order.status = newStatus;
+
+      if (newStatus === "Delivered" && !wasDelivered) {
+        const profit = order.items.reduce((s, it) => s + ((it.price - (it.cost || 0)) * it.qty), 0);
+        state.salesHistory.unshift({
+          billNo: order.orderId,
+          subtotal: order.total - 50,
+          discount: 0,
+          vat: 0,
+          total: order.total,
+          profit,
+          customer: order.customerName,
+          payment: order.payment,
+          date: new Date().toLocaleString(),
+          returned: false,
+          items: order.items
+        });
+      }
+
+      saveState();
+      renderDeliveries();
+      showToast(`Order ${orderId} updated to ${newStatus}`, "success");
+    }
+
+    // 10. INVENTORY & BARCODE STICKER PRINTER
+    function generateRandomBarcode() {
+      document.getElementById("inv-barcode").value = "890" + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function saveInventoryItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById("inv-edit-id").value;
+      const barcode = document.getElementById("inv-barcode").value.trim();
+      const nameEn = document.getElementById("inv-name-en").value.trim();
+      const nameNe = document.getElementById("inv-name-ne").value.trim();
+      const category = document.getElementById("inv-category").value;
+      const emoji = document.getElementById("inv-emoji").value.trim() || "\ud83d\udce6";
+      const cost = Number(document.getElementById("inv-cost").value) || 0;
+      const price = Number(document.getElementById("inv-price").value);
+      const stock = Number(document.getElementById("inv-stock").value);
+      const lowAlert = Number(document.getElementById("inv-low").value) || 10;
+
+      if (editId) {
+        const idx = state.products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          state.products[idx] = { ...state.products[idx], barcode, nameEn, nameNe, category, emoji, cost, price, stock, lowAlert };
+          showToast("Product updated!", "success");
+        }
+      } else {
+        const existing = state.products.find(p => p.barcode === barcode);
+        if (existing) {
+          existing.stock += stock;
+          existing.price = price;
+          existing.cost = cost;
+          showToast(`Barcode matched! Added +${stock} stock to ${existing.nameEn}`, "success");
+        } else {
+          state.products.unshift({
+            id: "P" + Date.now(),
+            barcode,
+            nameEn,
+            nameNe,
+            category,
+            emoji,
+            cost,
+            price,
+            stock,
+            lowAlert
+          });
+          showToast(`Added "${nameEn}" to store!`, "success");
+        }
+      }
+
+      resetInventoryForm();
+      saveState();
+      renderAll();
+    }
+
+    function editInventoryItem(id) {
+      const p = state.products.find(i => i.id === id);
+      if (!p) return;
+      document.getElementById("inv-edit-id").value = p.id;
+      document.getElementById("inv-barcode").value = p.barcode;
+      document.getElementById("inv-name-en").value = p.nameEn;
+      document.getElementById("inv-name-ne").value = p.nameNe;
+      document.getElementById("inv-category").value = p.category;
+      document.getElementById("inv-emoji").value = p.emoji;
+      document.getElementById("inv-cost").value = p.cost || 0;
+      document.getElementById("inv-price").value = p.price;
+      document.getElementById("inv-stock").value = p.stock;
+      document.getElementById("inv-low").value = p.lowAlert;
+      document.getElementById("inv-submit-label").textContent = "Update Item";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function quickAdjustStock(id, delta) {
+      const p = state.products.find(i => i.id === id);
+      if (!p) return;
+      p.stock = Math.max(0, p.stock + delta);
+      saveState();
+      renderAll();
+    }
+
+    function deleteInventoryItem(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderAll();
+      showToast("Product deleted", "info");
+    }
+
+    function resetInventoryForm() {
+      document.getElementById("inventory-form").reset();
+      document.getElementById("inv-edit-id").value = "";
+      document.getElementById("inv-emoji").value = "\ud83d\udce6";
+      document.getElementById("inv-low").value = 10;
+      document.getElementById("inv-submit-label").textContent = t("btnSaveItem");
+    }
+
+    function renderInventoryTable() {
+      const q = document.getElementById("inv-search").value.toLowerCase().trim();
+      const tbody = document.getElementById("inventory-table-body");
+      const filtered = state.products.filter(p =>
+        p.nameEn.toLowerCase().includes(q) || p.nameNe.toLowerCase().includes(q) || p.barcode.toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = filtered.map(p => {
+        const isLow = p.stock <= p.lowAlert;
+        return `
+          <tr class="hover:bg-mint-900/50 transition">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">${p.emoji || "\ud83d\udce6"}</span>
+                <div>
+                  <p class="font-bold text-white">${p.nameEn}</p>
+                  <p class="text-[11px] text-emerald-300/70">${p.nameNe}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-3 font-mono text-xs text-skygreen-400">${p.barcode}</td>
+            <td class="py-3 px-3">
+              <span class="text-[11px] text-emerald-300/70">Rs.${p.cost || 0} / </span>
+              <strong class="text-gold-400">Rs.${p.price}</strong>
+            </td>
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-1.5">
+                <button onclick="quickAdjustStock('${p.id}', -1)" class="btn-3d-dark w-6 h-6 rounded text-xs font-black">-</button>
+                <span class="px-2 py-0.5 rounded-full text-xs font-black ${
+                  p.stock === 0 ? "bg-rose-500/25 text-rose-300" : isLow ? "bg-gold-400/20 text-gold-300" : "bg-skygreen-500/20 text-skygreen-300"
+                }">${p.stock}</span>
+                <button onclick="quickAdjustStock('${p.id}', 1)" class="btn-3d-dark w-6 h-6 rounded text-xs font-black">+</button>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-right space-x-1">
+              <button onclick="openBarcodeSheetModal('${p.id}')" class="p-1.5 rounded-lg text-gold-300 hover:bg-gold-400/15" title="Print Barcode Label">
+                <i class="fa-solid fa-barcode"></i>
+              </button>
+              <button onclick="editInventoryItem('${p.id}')" class="p-1.5 rounded-lg text-skygreen-400 hover:bg-skygreen-500/15" title="Edit">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button onclick="deleteInventoryItem('${p.id}')" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15" title="Delete">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openBarcodeSheetModal(singleId = null) {
+      const items = singleId ? state.products.filter(p => p.id === singleId) : state.products;
+      document.getElementById("print-modal-title").textContent = "Printable Barcode Stickers (CODE128)";
+      const zone = document.getElementById("print-zone");
+
+      zone.innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          ${items.map((p, idx) => `
+            <div class="border border-dashed border-slate-400 rounded-lg p-2 text-center flex flex-col items-center justify-center">
+              <p class="text-[9px] font-bold uppercase text-slate-500">${state.settings.shopNameEn}</p>
+              <p class="text-[11px] font-extrabold text-slate-900 truncate max-w-[140px]">${p.nameEn}</p>
+              <svg id="barcode-svg-${idx}" class="my-0.5 max-w-full"></svg>
+              <p class="text-xs font-black text-slate-900">MRP: Rs. ${p.price}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("print-modal").classList.remove("hidden");
+      setTimeout(() => {
+        items.forEach((p, idx) => {
+          if (typeof JsBarcode !== "undefined") {
+            JsBarcode(`#barcode-svg-${idx}`, p.barcode, {
+              format: "CODE128",
+              width: 1.5,
+              height: 36,
+              fontSize: 11,
+              margin: 2
+            });
+          }
+        });
+      }, 50);
+    }
+
+    // 11. REPORTS, RETURNS & UDHARO KHATA
+    function renderReportsAndKhata() {
+      const khataEl = document.getElementById("khata-list");
+      if (state.khata.length === 0) {
+        khataEl.innerHTML = `<p class="text-xs text-emerald-300/60 py-6 text-center">No pending Udharo (Credit) balances.</p>`;
+      } else {
+        khataEl.innerHTML = state.khata.map(k => `
+          <div class="p-3 rounded-xl bg-mint-950/80 border border-emerald-500/20 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-xs sm:text-sm text-white">${k.name}</p>
+              <p class="text-[11px] text-emerald-300/70">${k.phone} &bull; ${k.lastNote}</p>
+            </div>
+            <div class="text-right">
+              <p class="font-black text-sm text-gold-400">Due: Rs. ${k.due.toLocaleString()}</p>
+              ${k.due > 0 ? `<button onclick="settleKhataPayment('${k.id}')" class="mt-1 px-2.5 py-0.5 rounded-lg btn-3d-sky text-[10px] font-black">Settle Paid</button>` : `<span class="text-[10px] text-skygreen-400 font-bold">Cleared</span>`}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const salesBody = document.getElementById("sales-history-body");
+      salesBody.innerHTML = state.salesHistory.map((s, idx) => `
+        <tr class="${s.returned ? "opacity-50 line-through" : ""}">
+          <td class="py-3 px-4 font-mono font-bold text-gold-300">${s.billNo}</td>
+          <td class="py-3 px-3">
+            <p class="font-bold text-white">${s.customer}</p>
+            <p class="text-[10px] text-emerald-300/70">${s.payment} &bull; ${s.date}</p>
+          </td>
+          <td class="py-3 px-3 font-black text-skygreen-400">Rs. ${s.total.toLocaleString()}</td>
+          <td class="py-3 px-4 text-right space-x-1">
+            <button onclick='openReceiptPreview(${JSON.stringify(s).replace(/'/g, "&#39;")})' class="p-1.5 rounded-lg text-gold-300 hover:bg-gold-400/15" title="Reprint Bill">
+              <i class="fa-solid fa-print"></i>
+            </button>
+            ${!s.returned && s.items && s.items.length > 0 ? `
+              <button onclick="processSaleReturn(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/30 text-[10px] font-bold" title="Refund & Restock">
+                Return
+              </button>
+            ` : ""}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function settleKhataPayment(khataId) {
+      const k = state.khata.find(item => item.id === khataId);
+      if (!k) return;
+      k.due = 0;
+      k.lastNote = `Settled on ${new Date().toLocaleDateString()}`;
+      saveState();
+      renderReportsAndKhata();
+      showToast(`Udharo cleared for ${k.name}!`, "success");
+    }
+
+    function processSaleReturn(saleIndex) {
+      const sale = state.salesHistory[saleIndex];
+      if (!sale || sale.returned) return;
+      sale.returned = true;
+
+      (sale.items || []).forEach(it => {
+        const prod = state.products.find(p => p.id === it.id);
+        if (prod) prod.stock += it.qty;
+      });
+
+      saveState();
+      renderAll();
+      showToast(`Bill ${sale.billNo} refunded & stock restored!`, "info");
+    }
+
+    function exportSalesCsv() {
+      const rows = [["BillNo", "Date", "Customer", "Payment", "Total", "Profit", "Status"]];
+      state.salesHistory.forEach(s => {
+        rows.push([s.billNo, `"${s.date}"`, `"${s.customer}"`, `"${s.payment}"`, s.total, s.profit || 0, s.returned ? "Returned" : "Completed"]);
+      });
+      const csv = rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hamropasal-sales-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Sales CSV downloaded!", "success");
+    }
+
+    // 12. SETTINGS & ESEWA QR CONFIGURATION
+    function populateSettingsForm() {
+      document.getElementById("set-esewa-id").value = state.settings.esewaId || "";
+      document.getElementById("set-esewa-name").value = state.settings.esewaName || "";
+      document.getElementById("set-fonepay-id").value = state.settings.fonepayId || "";
+      document.getElementById("set-khalti-id").value = state.settings.khaltiId || "";
+      document.getElementById("set-shop-en").value = state.settings.shopNameEn || "";
+      document.getElementById("set-shop-ne").value = state.settings.shopNameNe || "";
+      document.getElementById("set-shop-addr").value = state.settings.address || "";
+      document.getElementById("set-shop-pan").value = state.settings.panPhone || "";
+      document.getElementById("set-receipt-footer").value = state.settings.receiptFooter || "";
+      renderSettingsQrPreview();
+    }
+
+    function handleQrImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        state.settings.customQrImage = evt.target.result;
+        saveState();
+        renderSettingsQrPreview();
+        showToast("Custom eSewa QR image uploaded!", "success");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomQrImage() {
+      state.settings.customQrImage = "";
+      document.getElementById("set-qr-file").value = "";
+      saveState();
+      renderSettingsQrPreview();
+      showToast("Reverted to dynamic auto-generated eSewa QR", "info");
+    }
+
+    function renderSettingsQrPreview() {
+      renderCheckoutQr("settings-qr-preview", 500);
+    }
+
+    function saveAllSettings(e) {
+      if (e) e.preventDefault();
+      state.settings.esewaId = document.getElementById("set-esewa-id").value.trim() || "9841000000";
+      state.settings.esewaName = document.getElementById("set-esewa-name").value.trim() || "HamroPasal Retail";
+      state.settings.fonepayId = document.getElementById("set-fonepay-id").value.trim();
+      state.settings.khaltiId = document.getElementById("set-khalti-id").value.trim();
+      state.settings.shopNameEn = document.getElementById("set-shop-en").value.trim() || "HamroPasal Pro";
+      state.settings.shopNameNe = document.getElementById("set-shop-ne").value.trim() || "\u0939\u093e\u092e\u094d\u0930\u094b \u092a\u0938\u0932 \u092a\u094d\u0930\u094b";
+      state.settings.address = document.getElementById("set-shop-addr").value.trim();
+      state.settings.panPhone = document.getElementById("set-shop-pan").value.trim();
+      state.settings.receiptFooter = document.getElementById("set-receipt-footer").value.trim();
+
+      saveState();
+      updateBrandHeader();
+      renderSettingsQrPreview();
+      showToast("eSewa QR & Shop Settings saved successfully!", "success");
+    }
+
+    // 13. MOBILE CAMERA SCANNER WITH BEEP & COOLDOWN
+    function playScanBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(980, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.12);
+      } catch (e) {}
+    }
+
+    function openScannerModal(mode) {
+      state.scannerMode = mode;
+      state.scanLock = false;
+      document.getElementById("scanner-modal-title").textContent =
+        mode === "pos" ? "Scan Barcode to Add to Bill" : "Scan Barcode to Add/Restock Store";
+
+      const demoContainer = document.getElementById("demo-barcode-buttons");
+      demoContainer.innerHTML = state.products.slice(0, 5).map(p => `
+        <button type="button" onclick="processScannedCode('${p.barcode}')" class="btn-3d-dark px-2.5 py-1 rounded-lg text-[11px] font-mono">
+          ${p.barcode} (${p.emoji})
+        </button>
+      `).join("") + `
+        <button type="button" onclick="processScannedCode('8909988')" class="btn-3d-gold px-2.5 py-1 rounded-lg text-[11px] font-mono font-black">
+          8909988 (New)
+        </button>
+      `;
+
+      document.getElementById("scanner-modal").classList.remove("hidden");
+      const fallbackEl = document.getElementById("camera-fallback-msg");
+      fallbackEl.classList.add("hidden");
+
+      try {
+        if (typeof Html5Qrcode !== "undefined") {
+          state.html5QrScanner = new Html5Qrcode("qr-reader");
+          state.html5QrScanner.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: { width: 220, height: 140 } },
+            (decodedText) => {
+              if (!state.scanLock) {
+                state.scanLock = true;
+                processScannedCode(decodedText);
+              }
+            },
+            () => {}
+          ).catch(() => fallbackEl.classList.remove("hidden"));
+        } else {
+          fallbackEl.classList.remove("hidden");
+        }
+      } catch (err) {
+        fallbackEl.classList.remove("hidden");
+      }
+    }
+
+    function closeScannerModal() {
+      if (state.html5QrScanner) {
+        state.html5QrScanner.stop().catch(() => {}).finally(() => {
+          state.html5QrScanner = null;
+        });
+      }
+      document.getElementById("scanner-modal").classList.add("hidden");
+    }
+
+    function handleManualScanSubmit() {
+      const code = document.getElementById("manual-scan-input").value.trim();
+      if (!code) return;
+      document.getElementById("manual-scan-input").value = "";
+      processScannedCode(code);
+    }
+
+    function processScannedCode(code) {
+      playScanBeep();
+      closeScannerModal();
+      const existing = state.products.find(p => p.barcode === code);
+
+      if (state.scannerMode === "pos") {
+        if (existing) {
+          switchTab("pos");
+          addToPosCart(existing.id);
+          showToast(`Scanned: ${getProductName(existing)} (+1)`, "success");
+        } else {
+          switchTab("inventory");
+          resetInventoryForm();
+          document.getElementById("inv-barcode").value = code;
+          document.getElementById("inv-name-en").focus();
+          showToast(`New barcode ${code}! Fill details to register.`, "info");
+        }
+      } else {
+        switchTab("inventory");
+        if (existing) {
+          existing.stock += 1;
+          saveState();
+          renderAll();
+          showToast(`Scanned ${existing.nameEn}: Stock updated to ${existing.stock}!`, "success");
+        } else {
+          resetInventoryForm();
+          document.getElementById("inv-barcode").value = code;
+          document.getElementById("inv-name-en").focus();
+          showToast(`Scanned new barcode ${code}. Enter item details!`, "info");
+        }
+      }
+    }
+
+    // 14. BACKUP, RESTORE & DEMO RESET
+    function exportFullBackup() {
+      const payload = {
+        app: "HamroPasal Pro POS",
+        exportedAt: new Date().toISOString(),
+        settings: state.settings,
+        products: state.products,
+        deliveries: state.deliveries,
+        salesHistory: state.salesHistory,
+        khata: state.khata
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hamropasal-pro-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Full JSON backup downloaded!", "success");
+    }
+
+    function restoreFullBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          const data = JSON.parse(evt.target.result);
+          if (data.products) state.products = data.products;
+          if (data.settings) state.settings = { ...defaultSettings, ...data.settings };
+          if (data.deliveries) state.deliveries = data.deliveries;
+          if (data.salesHistory) state.salesHistory = data.salesHistory;
+          if (data.khata) state.khata = data.khata;
+          saveState();
+          populateSettingsForm();
+          renderAll();
+          showToast("Backup restored successfully!", "success");
+        } catch (err) {
+          showToast("Invalid JSON backup file!", "error");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      state.products = JSON.parse(JSON.stringify(defaultProducts));
+      state.deliveries = JSON.parse(JSON.stringify(defaultDeliveries));
+      state.khata = JSON.parse(JSON.stringify(defaultKhata));
+      state.settings = JSON.parse(JSON.stringify(defaultSettings));
+      state.posCart = [];
+      state.onlineCart = [];
+      saveState();
+      populateSettingsForm();
+      renderAll();
+      showToast("Demo data restored!", "info");
+    }
+
+    // 15. TOAST NOTIFICATIONS
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const styles = {
+        success: "bg-skygreen-500 text-mint-950 border-t border-emerald-200",
+        error: "bg-rose-600 text-white border-t border-rose-300",
+        warning: "bg-gold-400 text-mint-950 border-t border-yellow-200",
+        info: "bg-mint-800 text-white border border-gold-400/50"
+      };
+      const toast = document.createElement("div");
+      toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 transition-all`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
+```
